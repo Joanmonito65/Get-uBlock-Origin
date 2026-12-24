@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111613">
+  <meta name="description" content="Download the official uBlock Origin Chromium build. Requires a browser that still supports Manifest V2.">
+  <title>uBlock Origin — Chromium Downloads</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d120f;
+      --panel: #141c17;
+      --panel-2: #19231d;
+      --line: #2a392f;
+      --text: #edf4ee;
+      --muted: #a0b0a4;
+      --green: #83d69b;
+      --green-strong: #3b9b5b;
+      --yellow: #f1cf76;
+      --red: #ff9a91;
+      --radius: 20px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(74, 155, 94, .13), transparent 38rem),
+        radial-gradient(ellipse at 92% 18%, rgba(55, 111, 76, .10), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.65 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 28px 0 52px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); font-weight: 750; letter-spacing: -.035em; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid #477653; border-radius: 13px;
+      background: linear-gradient(145deg, #254d31, #15251a);
+      color: #a5e8b5; font-weight: 900; font-size: 23px;
+      box-shadow: 0 8px 24px rgba(47, 120, 68, .2);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+    .top-link { font-size: 13px; color: var(--muted); }
+    .hero { padding: 28px 0 0; max-width: 760px; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { margin: 13px 0 15px; max-width: 700px; font-size: clamp(38px, 7vw, 66px); line-height: 1.02; letter-spacing: -.065em; }
+    .hero p { margin: 0; max-width: 650px; color: var(--muted); font-size: 17px; }
+    main { padding-bottom: 76px; }
+    .notice {
+      display: grid; grid-template-columns: 26px 1fr; gap: 13px;
+      margin: 0 0 22px; padding: 18px 20px;
+      border: 1px solid rgba(241, 207, 118, .32); border-radius: 16px;
+      background: rgba(93, 73, 30, .16);
+    }
+    .notice-icon { color: var(--yellow); font-size: 20px; line-height: 1.5; }
+    .notice strong { display: block; margin-bottom: 3px; color: #ffe4a0; }
+    .notice p { margin: 0; color: #c9c0a7; font-size: 13px; }
+    .download-card {
+      overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(26, 39, 30, .97), rgba(17, 24, 19, .98));
+      box-shadow: var(--shadow);
+    }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 28px 30px 21px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border: 1px solid #345c40; border-radius: 99px; color: #a8e4b6; background: rgba(59, 155, 91, .10); font-size: 10px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    h2 { margin: 13px 0 4px; font-size: 26px; line-height: 1.2; letter-spacing: -.04em; }
+    .version { color: var(--muted); font-size: 13px; }
+    .version strong { color: var(--text); font-weight: 700; }
+    .release-link { flex: 0 0 auto; margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .card-body { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 30px 29px; }
+    .download-option { display: flex; flex-direction: column; min-height: 182px; padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: rgba(8, 13, 10, .28); }
+    .download-option.primary { border-color: #3d8351; background: linear-gradient(145deg, rgba(49, 110, 64, .20), rgba(8, 13, 10, .26)); }
+    .option-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .option-name { font-weight: 760; font-size: 16px; }
+    .file-tag { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; }
+    .download-option p { margin: 8px 0 18px; color: var(--muted); font-size: 12px; }
+    .btn {
+      display: inline-flex; width: 100%; min-height: 45px; margin-top: auto;
+      justify-content: center; align-items: center; gap: 9px; padding: 10px 14px;
+      border: 1px solid #4da96a; border-radius: 11px; background: #337f4a;
+      color: white; font-weight: 800; font-size: 13px; text-align: center;
+      cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); background: #3b9456; text-decoration: none; }
+    .btn.secondary { border-color: #405247; background: #202d24; color: #e2eee5; }
+    .btn.secondary:hover { background: #29392e; }
+    .btn:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .status { padding: 12px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .status strong { color: var(--green); font-weight: 700; }
+    .section { margin-top: 48px; }
+    .section-title { margin: 0 0 7px; font-size: 21px; letter-spacing: -.04em; }
+    .section-intro { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .step { padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: rgba(20, 28, 23, .72); }
+    .step-num { display: grid; place-items: center; width: 27px; height: 27px; margin-bottom: 13px; border-radius: 8px; background: #23442c; color: #a8e4b6; font-size: 12px; font-weight: 850; }
+    .step h3 { margin: 0 0 6px; font-size: 14px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+    .step code { padding: 2px 5px; border-radius: 5px; background: #26332a; color: #d8ebdc; font-size: 11px; }
+    .tip { margin-top: 14px; padding: 15px 17px; border-left: 2px solid var(--green-strong); border-radius: 0 10px 10px 0; background: rgba(59, 155, 91, .07); color: var(--muted); font-size: 12px; }
+    .tip strong { color: var(--text); }
+    .credits { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .credit-panel { padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: rgba(20, 28, 23, .6); }
+    .credit-panel h3 { margin: 0 0 8px; font-size: 14px; }
+    .credit-panel p { margin: 0; color: var(--muted); font-size: 12px; }
+    footer { padding: 23px 0 34px; border-top: 1px solid rgba(42, 57, 47, .7); color: #819187; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 17px; flex-wrap: wrap; }
+    .footer-links a { color: #a4b5a9; }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 28px, 560px); }
+      header { padding: 19px 0 36px; }
+      .hero { padding-top: 22px; }
+      .hero p { font-size: 15px; }
+      .card-head { padding: 23px 20px 17px; }
+      .card-body { grid-template-columns: 1fr; padding: 0 20px 20px; }
+      .download-option { min-height: 157px; }
+      .status { padding: 12px 20px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { display: grid; grid-template-columns: 31px 1fr; column-gap: 10px; }
+      .step-num { grid-row: span 2; margin: 0; }
+      .step h3 { align-self: end; }
+      .credits { grid-template-columns: 1fr; }
+      .release-link { font-size: 0; }
+      .release-link a { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="uBlock Origin downloads home">
+          <span class="brand-mark" aria-hidden="true">u</span>
+          <span>uBlock Origin<small>Chromium downloads</small></span>
+        </a>
+        <a class="top-link" href="https://github.com/gorhill/uBlock/releases" target="_blank" rel="noopener noreferrer">Official releases ↗</a>
+      </nav>
+      <div class="hero" id="top">
+        <div class="eyebrow">Open-source content blocker</div>
+        <h1>Get uBlock Origin<br>for Chromium.</h1>
+        <p>Download the official Chromium build from the project’s GitHub releases. Choose the signed CRX for a quick attempt, or the ZIP for a manual installation.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="notice" aria-label="Manifest V2 compatibility warning">
+      <div class="notice-icon" aria-hidden="true">⚠</div>
+      <div>
+        <strong>Manifest V2 support is required.</strong>
+        <p>uBlock Origin (uBO) is a Manifest V2 extension. It will only work in Chromium-based browsers that still support Manifest V2. Many current Chromium browsers have disabled or removed MV2 support; downloading the file cannot make an incompatible browser support it.</p>
+      </div>
+    </section>
+
+    <section class="download-card" aria-labelledby="download-title">
+      <div class="card-head">
+        <div>
+          <span class="pill"><span class="dot" aria-hidden="true"></span> Stable release</span>
+          <h2 id="download-title">Download uBlock Origin</h2>
+          <div class="version">Version <strong id="version">1.78.2</strong> <span id="release-date">· Checking official release…</span></div>
+        </div>
+        <div class="release-link"><a id="release-page" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Release details ↗</a></div>
+      </div>
+      <div class="card-body">
+        <article class="download-option primary">
+          <div class="option-top"><span class="option-name">Signed CRX</span><span class="file-tag">.CRX</span></div>
+          <p>The official signed Chromium extension package. Some browsers may block installing CRX files obtained outside their extension store.</p>
+          <a class="btn" id="crx-download" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Find the latest signed CRX on GitHub">↓ &nbsp; Download signed CRX</a>
+        </article>
+        <article class="download-option">
+          <div class="option-top"><span class="option-name">ZIP package</span><span class="file-tag">.ZIP</span></div>
+          <p>Use this if the CRX cannot be installed. Extract the ZIP, then load the extracted folder through Developer mode.</p>
+          <a class="btn secondary" id="zip-download" href="https://github.com/gorhill/uBlock/releases/latest/download/ublock0.chromium.zip" target="_blank" rel="noopener noreferrer">↓ &nbsp; Download ZIP</a>
+        </article>
+      </div>
+      <div class="status" id="release-status" aria-live="polite"><strong>Release source:</strong> Official gorhill/uBlock GitHub releases. Files are downloaded from GitHub; this page does not repackage them.</div>
+    </section>
+
+    <section class="section" aria-labelledby="manual-title">
+      <h2 class="section-title" id="manual-title">Manual installation</h2>
+      <p class="section-intro">Use the ZIP method if your browser refuses the signed CRX.</p>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">01</span>
+          <h3>Download and extract</h3>
+          <p>Download <code>ublock0.chromium.zip</code> and extract it. Keep the extracted <code>ublock</code> folder somewhere permanent.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <h3>Open Extensions</h3>
+          <p>Go to your browser’s Extensions page (for example, <code>chrome://extensions</code>) and turn on <strong>Developer mode</strong>.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <h3>Load the folder</h3>
+          <p>Choose <strong>Load unpacked</strong>, then select the extracted <code>ublock</code> folder. Do not select the ZIP file itself.</p>
+        </article>
+      </div>
+      <div class="tip"><strong>Updating a ZIP installation:</strong> ZIP installs require manual updates. Download the newer ZIP and replace the contents of the same <code>ublock</code> folder; keeping the folder path helps preserve your extension settings. See the project’s <a href="https://github.com/gorhill/uBlock/blob/master/dist/README.md" target="_blank" rel="noopener noreferrer">official installation notes</a>.</div>
+      <div class="tip"><strong>Signed CRX fallback:</strong> If your browser accepts external CRX installs, open its Extensions page with Developer mode enabled and drag the downloaded <code>.crx</code> file onto that page. If the browser blocks it, use the ZIP instructions above. Never disable browser security protections to force an install.</div>
+    </section>
+
+    <section class="section" aria-labelledby="credits-title">
+      <h2 class="section-title" id="credits-title">Credits, copyright &amp; license</h2>
+      <p class="section-intro">The extension is the work of its original author and contributors—not this download page.</p>
+      <div class="credits">
+        <div class="credit-panel">
+          <h3>Full credit to Raymond Hill (gorhill)</h3>
+          <p>uBlock Origin is created and maintained by Raymond Hill, known as <strong>gorhill</strong>, with contributions from the open-source community. All credit for the extension, its code, name, and project belongs to its respective creators and contributors.</p>
+        </div>
+        <div class="credit-panel">
+          <h3>Copyright &amp; GNU GPL v3.0</h3>
+          <p>uBlock Origin is free, open-source software released under the GNU General Public License v3.0. Copyright and other rights remain with their respective holders. This page does not claim ownership of uBlock Origin or modify its official release files. Read the <a href="https://github.com/gorhill/uBlock/blob/master/LICENSE.txt" target="_blank" rel="noopener noreferrer">project license</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Independent download page · Not affiliated with or endorsed by Raymond Hill or the uBlock Origin project.</span>
+      <div class="footer-links">
+        <a href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener noreferrer">Source code</a>
+        <a href="https://github.com/gorhill/uBlock/releases" target="_blank" rel="noopener noreferrer">All releases</a>
+        <a href="https://github.com/gorhill/uBlock/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+      const API = "https://api.github.com/repos/gorhill/uBlock/releases/latest";
+      const RELEASES = "https://github.com/gorhill/uBlock/releases/latest";
+      const versionEl = document.getElementById("version");
+      const dateEl = document.getElementById("release-date");
+      const crxLink = document.getElementById("crx-download");
+      const zipLink = document.getElementById("zip-download");
+      const releasePage = document.getElementById("release-page");
+      const status = document.getElementById("release-status");
+
+      function getAsset(assets, predicate) {
+        return assets.find(asset => predicate(String(asset.name || "").toLowerCase()));
+      }
+
+      async function loadLatestStable() {
+        try {
+          const response = await fetch(API, {
+            headers: { "Accept": "application/vnd.github+json" },
+            cache: "no-store"
+          });
+          if (!response.ok) throw new Error("GitHub release feed returned " + response.status);
+          const release = await response.json();
+          if (!release || release.prerelease || !release.tag_name) throw new Error("No stable release data found");
+
+          const tag = String(release.tag_name).replace(/^v/, "");
+          const assets = Array.isArray(release.assets) ? release.assets : [];
+          const crx = getAsset(assets, name => name.endsWith(".chromium.crx"));
+          const zip = getAsset(assets, name => name === "ublock0.chromium.zip" || name.endsWith(".chromium.zip"));
+
+          versionEl.textContent = tag;
+          if (release.published_at) {
+            const date = new Date(release.published_at);
+            dateEl.textContent = "· Released " + date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+          } else {
+            dateEl.textContent = "· Latest stable release";
+          }
+          releasePage.href = release.html_url || RELEASES;
+
+          if (crx && crx.browser_download_url) {
+            crxLink.href = crx.browser_download_url;
+            crxLink.removeAttribute("target");
+            crxLink.setAttribute("download", crx.name);
+            crxLink.setAttribute("aria-label", "Download uBlock Origin " + tag + " signed Chromium CRX");
+          } else {
+            crxLink.href = release.html_url || RELEASES;
+            crxLink.textContent = "↗  Find signed CRX on GitHub";
+            crxLink.setAttribute("target", "_blank");
+            crxLink.removeAttribute("download");
+          }
+
+          if (zip && zip.browser_download_url) {
+            zipLink.href = zip.browser_download_url;
+            zipLink.setAttribute("download", zip.name);
+          } else {
+            zipLink.href = "https://github.com/gorhill/uBlock/releases/latest/download/ublock0.chromium.zip";
+            zipLink.setAttribute("download", "ublock0.chromium.zip");
+          }
+          zipLink.removeAttribute("target");
+          status.innerHTML = "<strong>Release source:</strong> Official gorhill/uBlock GitHub release " + tag + ". Downloads come directly from GitHub; this page does not repackage them.";
+        } catch (error) {
+          // Keep known official stable-release links usable if the API is unavailable.
+          status.innerHTML = '<strong>Release feed unavailable:</strong> Use the official GitHub releases page to confirm the newest stable build and download its Chromium files.';
+          crxLink.href = RELEASES;
+          crxLink.textContent = "↗  Find signed CRX on GitHub";
+          crxLink.setAttribute("target", "_blank");
+          crxLink.removeAttribute("download");
+          zipLink.href = "https://github.com/gorhill/uBlock/releases/latest/download/ublock0.chromium.zip";
+          zipLink.setAttribute("target", "_blank");
+          zipLink.removeAttribute("download");
+          releasePage.href = RELEASES;
+          console.warn("Could not read the official uBlock Origin release feed:", error);
+        }
+      }
+
+      loadLatestStable();
+    })();
+  </script>
+</body>
+</html>
