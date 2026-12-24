@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1424">
+<meta name="description" content="Find the right official uBlock Origin or uBlock Origin Lite installation guide for your browser, device, and operating system.">
+<title>uBlock Origin — All-device Installation Guide</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#08111f; --bg-glow:rgba(37,111,190,.19);
+  --panel:#101d30; --panel-2:#152640; --panel-3:#1c304c;
+  --line:#293e5b; --line-strong:#37618e;
+  --text:#f0f5fc; --muted:#a8b8ce; --faint:#7f93ad;
+  --accent:#58aaff; --accent-2:#2677c7; --accent-soft:rgba(66,154,240,.13);
+  --good:#8de0b2; --warn:#f3ca78; --bad:#f3a09b;
+  --shadow:0 22px 70px rgba(0,0,0,.28); --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 14% 0%,var(--bg-glow),transparent 38rem),var(--bg);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body[data-theme="red-light"]{color-scheme:light;--bg:#fff8f7;--bg-glow:rgba(209,45,59,.10);--panel:#fff;--panel-2:#fff0ef;--panel-3:#ffe4e2;--line:#ead4d2;--line-strong:#d66b70;--text:#271d20;--muted:#67575b;--faint:#89777b;--accent:#c72d3b;--accent-2:#a91f30;--accent-soft:rgba(204,45,59,.09);--good:#26764b;--warn:#93621b;--bad:#a52b2b;--shadow:0 20px 60px rgba(82,25,28,.09)}
+body[data-theme="red-dark"]{--bg:#130d12;--bg-glow:rgba(189,39,57,.17);--panel:#20171d;--panel-2:#2b1c24;--panel-3:#3a232c;--line:#50303a;--line-strong:#8d3d4c;--text:#fff0f1;--muted:#d2b9be;--faint:#a68d93;--accent:#ed5967;--accent-2:#b72f42;--accent-soft:rgba(227,65,83,.13);--good:#8dd6a7;--warn:#f0c477;--bad:#ff9c9c;--shadow:0 22px 70px rgba(0,0,0,.38)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1080px,calc(100% - 36px));margin:0 auto}
+.topbar{padding:19px 0 28px}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--text);font-weight:900;letter-spacing:-.04em}
+.brand-logo{width:45px;height:45px;object-fit:contain;flex:0 0 45px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.theme-picker{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.theme-btn{border:1px solid transparent;border-radius:8px;padding:7px 9px;background:transparent;color:var(--muted);font-size:10px;font-weight:800;cursor:pointer}
+.theme-btn[aria-pressed="true"]{border-color:var(--line-strong);background:var(--accent-soft);color:var(--text)}
+.source-link{font-size:11px;font-weight:800}
+main{padding-bottom:58px}
+.hero{padding:10px 0 20px}
+.eyebrow{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+h1{max-width:800px;margin:9px 0 12px;font-size:clamp(36px,7vw,62px);line-height:1.01;letter-spacing:-.065em}
+.hero-copy{max-width:760px;margin:0;color:var(--muted);font-size:14px}
+.notice{display:flex;gap:12px;align-items:flex-start;margin:18px 0 22px;padding:14px 16px;border:1px solid rgba(243,202,120,.32);border-radius:15px;background:rgba(150,103,25,.11)}
+.notice-icon{color:var(--warn);font-size:18px;line-height:1.35}
+.notice strong{display:block;color:var(--warn);font-size:12px}
+.notice p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.section{margin-top:36px;scroll-margin-top:20px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.section-title{margin:0 0 4px;font-size:23px;line-height:1.2;letter-spacing:-.045em}
+.section-intro{margin:0;color:var(--muted);font-size:11px}
+.detect-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.detect-left{display:flex;align-items:center;gap:11px;min-width:0}
+.detect-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid var(--line-strong);border-radius:11px;background:var(--accent-soft);color:var(--accent);font-size:17px}
+.detect-label{color:var(--faint);font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.detect-value{font-size:13px;font-weight:850}
+.detect-note{color:var(--muted);font-size:10px}
+.recommend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.recommend-grid.single{grid-template-columns:minmax(0,1fr)}.recommend-grid.single .guide-card{max-width:720px}.prebuilt-note{margin:0 0 13px;padding:13px 15px;border:1px solid var(--line-strong);border-radius:14px;background:var(--accent-soft)}.prebuilt-note strong{display:block;margin-bottom:3px;font-size:12px}.prebuilt-note p{margin:0;color:var(--muted);font-size:10px}.browser-override{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 13px;border:1px dashed var(--line-strong);border-radius:12px;background:var(--panel)}.browser-override label{color:var(--muted);font-size:10px;font-weight:750}.browser-override select{max-width:100%;min-height:34px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text);font:inherit;font-size:10px}.extra-panel{margin:0 0 14px}
+.guide-card{display:flex;flex-direction:column;min-width:0;padding:18px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--panel-2),var(--panel));box-shadow:0 10px 30px rgba(0,0,0,.10)}
+.guide-card.featured{border-color:var(--line-strong);background:linear-gradient(145deg,var(--accent-soft),var(--panel))}
+.guide-kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.guide-card h3{margin:7px 0 5px;font-size:19px;line-height:1.2;letter-spacing:-.035em}
+.guide-card .summary{margin:0 0 12px;color:var(--muted);font-size:11px}
+.guide-steps{display:grid;gap:8px;margin:0 0 15px;padding:0;list-style:none}
+.guide-steps li{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:10px}
+.step-dot{display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px;border-radius:7px;background:var(--panel-3);color:var(--accent);font-size:9px;font-weight:900}
+.guide-action{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:9px 13px;border:1px solid var(--accent-2);border-radius:10px;background:var(--accent-2);color:white;font-size:10px;font-weight:900;text-align:center;cursor:pointer}
+.btn:hover{filter:brightness(1.12);text-decoration:none}
+.btn.secondary{border-color:var(--line-strong);background:var(--panel-3);color:var(--text)}
+.btn.ghost{border-color:var(--line);background:transparent;color:var(--muted)}
+.btn.small{min-height:34px;padding:7px 10px;font-size:9px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.tag.full{border-color:rgba(60,171,110,.4);color:var(--good);background:rgba(60,171,110,.08)}
+.tag.lite{border-color:rgba(243,202,120,.4);color:var(--warn);background:rgba(243,202,120,.08)}
+.mini-note{margin-top:12px;padding:10px 12px;border-left:2px solid var(--accent);border-radius:0 9px 9px 0;background:var(--accent-soft);color:var(--muted);font-size:10px}
+.product-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare-item{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.compare-item h3{margin:0 0 6px;font-size:13px}
+.compare-item p{margin:0;color:var(--muted);font-size:10px}
+.compare-item ul{margin:9px 0 0;padding-left:17px;color:var(--muted);font-size:10px}
+details.panel{border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+details.panel>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;color:var(--text);cursor:pointer;font-size:12px;font-weight:850;list-style:none}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary:after{content:"+";color:var(--accent);font-size:20px;font-weight:500}
+details.panel[open]>summary:after{content:"−"}
+.details-content{padding:0 17px 17px}
+.tutorial-groups{display:grid;gap:10px}
+.tutorial-group{border:1px solid var(--line);border-radius:12px;background:var(--panel-2)}
+.tutorial-group>summary{padding:12px 14px;cursor:pointer;font-size:11px;font-weight:850;list-style:none}
+.tutorial-group>summary::-webkit-details-marker{display:none}
+.tutorial-group>summary:after{content:"＋";float:right;color:var(--accent)}
+.tutorial-group[open]>summary:after{content:"−"}
+.tutorial-body{padding:0 14px 14px;color:var(--muted);font-size:10px}
+.tutorial-body ol,.tutorial-body ul{padding-left:19px}
+.tutorial-body li{margin:5px 0}
+.tutorial-body .btn{margin-top:7px}
+.kb-note{margin-top:10px;color:var(--faint);font-size:9px}
+.browser-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.browser-item{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.browser-item h3{margin:0 0 5px;font-size:12px}
+.browser-item p{margin:0 0 7px;color:var(--muted);font-size:10px}
+.browser-item a{font-size:10px}
+.faq-list{display:grid;gap:8px}
+details.faq{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+details.faq summary{cursor:pointer;font-size:11px;font-weight:850}
+details.faq p{margin:8px 0 0;color:var(--muted);font-size:10px}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.credit-panel{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.credit-panel h3{margin:0 0 6px;font-size:12px}
+.credit-panel p{margin:0;color:var(--muted);font-size:10px}
+footer{padding:20px 0 30px;border-top:1px solid var(--line);color:var(--faint);font-size:9px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.footer-links a{color:var(--muted)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){.browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .wrap{width:min(100% - 26px,1080px)}.topbar{padding-top:14px}.header-tools{width:100%;justify-content:space-between}
+ .recommend-grid,.product-compare,.credits{grid-template-columns:1fr}
+ .section-heading{display:block}.section-intro{margin-top:4px}
+ .detect-card{align-items:flex-start}.browser-grid{grid-template-columns:1fr}
+ .guide-card{padding:15px}.guide-card h3{font-size:17px}
+ .theme-btn{padding:7px 8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body data-theme="blue">
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="uBlock Origin installation guide">
+      <img class="brand-logo" src="https://raw.githubusercontent.com/gorhill/uBlock/master/src/img/ublock.svg" alt="uBlock Origin logo" width="45" height="45">
+      <span>uBlock Origin<small>Independent installation guide</small></span>
+    </a>
+    <div class="header-tools">
+      <div class="theme-picker" role="group" aria-label="Choose website theme">
+        <button class="theme-btn" data-theme-choice="blue" aria-pressed="true">Blue</button>
+        <button class="theme-btn" data-theme-choice="red-light" aria-pressed="false">Red / White</button>
+        <button class="theme-btn" data-theme-choice="red-dark" aria-pressed="false">Red / Dark</button>
+      </div>
+      <a class="source-link" href="https://github.com/Joanmonito65/Get-uBlock-Origin" target="_blank" rel="noopener noreferrer">⌘ Open source on GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="eyebrow">Install guide · All your devices</div>
+    <h1>Get the right uBlock for your device.</h1>
+    <p class="hero-copy">Find the official installation route for your browser and operating system. The same browser instructions often apply across Windows, macOS, Linux, and ChromeOS; mobile and Safari have their own routes. The page detects your browser and puts the correct installation routes first. If a browser hides its identity, choose it manually.</p>
+    <div class="notice">
+      <div class="notice-icon">⚠</div>
+      <div><strong>uBlock Origin and uBlock Origin Lite are different extensions.</strong>
+        <p>The original uBlock Origin (uBO) is the full-featured version for compatible browsers. uBlock Origin Lite (uBOL) is a separate Manifest V3 extension for browsers that cannot run original uBO and for Safari. Some browsers bundle their own uBO build; those builds may not always match the newest upstream version.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="recommended">
+    <div class="section-heading">
+      <div><h2 class="section-title">Your best installation guides</h2><p class="section-intro">Recommended routes based on your detected browser and device.</p></div>
+      <span class="tag" id="detection-state">Detecting your setup…</span>
+    </div>
+    <div class="detect-card">
+      <div class="detect-left">
+        <div class="detect-icon" id="device-icon">⌁</div>
+        <div><div class="detect-label">Your detected setup</div><div class="detect-value" id="detected-setup">Checking browser and operating system…</div><div class="detect-note" id="detect-note">Detection is a hint; your browser version and policies still matter.</div></div>
+      </div>
+      <button class="btn ghost small" id="show-all-guides" type="button">Browse all guides ↓</button>
+    </div>
+    <div class="browser-override">
+      <label for="browser-override">Browser detected incorrectly?</label>
+      <select id="browser-override" aria-label="Choose your browser">
+        <option value="auto">Use automatic detection</option>
+        <option value="Firefox">Firefox</option>
+        <option value="Brave">Brave</option>
+        <option value="Helium">Helium (uBO included)</option>
+        <option value="LibreWolf">LibreWolf (uBO included)</option>
+        <option value="GeckoBundled">Other Gecko browser with uBO included</option>
+        <option value="ChromiumBundled">Other Chromium browser with uBO included</option>
+        <option value="Chrome">Chrome / no Manifest V2</option>
+        <option value="Edge">Microsoft Edge</option>
+        <option value="Opera">Opera / Opera GX</option>
+        <option value="NoMV2">Other browser without Manifest V2</option>
+        <option value="Safari">Safari</option>
+      </select>
+    </div>
+    <div id="prebuilt-note" class="prebuilt-note" hidden></div>
+    <div class="recommend-grid" id="recommend-grid" aria-live="polite">
+      <article class="guide-card"><span class="guide-kicker">Recommended guide 01</span><h3>Checking your browser…</h3><p class="summary">Preparing the best installation route.</p></article>
+      <article class="guide-card"><span class="guide-kicker">Recommended guide 02</span><h3>Finding an alternative…</h3><p class="summary">Preparing another compatible option.</p></article>
+    </div>
+    <details class="panel extra-panel" id="extra-for-setup" hidden>
+      <summary>Extra tutorials for your setup</summary>
+      <div class="details-content" id="extra-for-setup-content"></div>
+    </details>
+    <p class="kb-note">Browser detection runs locally in this page. Some Chromium forks use Chrome-like user-agent strings, so you can choose your browser above if automatic detection is not accurate.</p>
+  </section>
+
+  <section class="section" id="versions">
+    <div class="section-heading"><div><h2 class="section-title">Which version should you choose?</h2><p class="section-intro">The original and Lite editions solve different compatibility problems.</p></div></div>
+    <div class="product-compare">
+      <article class="compare-item">
+        <h3><span class="tag full">Full version</span> uBlock Origin (uBO)</h3>
+        <p>The original wide-spectrum content blocker by Raymond Hill. Best when your browser supports it, especially Firefox.</p>
+        <ul><li>Advanced dynamic filtering and fine-grained per-site controls.</li><li>Broader filter syntax and more advanced filtering tools.</li><li>Available as an official Firefox add-on and for compatible Chromium browsers.</li></ul>
+        <p style="margin-top:10px"><a href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Get original uBO for Firefox ↗</a></p>
+      </article>
+      <article class="compare-item">
+        <h3><span class="tag lite">Lite version</span> uBlock Origin Lite (uBOL)</h3>
+        <p>A separate, streamlined Manifest V3 extension by Raymond Hill. It is the official uBlock option for Safari and a practical alternative where the original cannot run.</p>
+        <ul><li>Does not provide the original's full dynamic filtering and some per-site controls.</li><li>Some advanced filter rules cannot be converted to the browser's declarative rules.</li><li>Generic cosmetic filtering is off by default; choose Complete mode to enable it.</li><li>Can be less effective on anti-adblock pages and when preventing site breakage.</li></ul>
+        <p style="margin-top:10px"><a href="https://github.com/uBlockOrigin/uBOL-home/wiki/Frequently-asked-questions-(FAQ)" target="_blank" rel="noopener noreferrer">Read the official uBOL comparison ↗</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="all-tutorials">
+    <div class="section-heading"><div><h2 class="section-title">All devices & browsers</h2><p class="section-intro">More setup instructions are kept out of the way until you need them.</p></div></div>
+    <details class="panel">
+      <summary>Show all device and browser tutorials</summary>
+      <div class="details-content tutorial-groups">
+
+        <details class="tutorial-group">
+          <summary>Firefox · Windows, macOS, Linux and Android</summary>
+          <div class="tutorial-body">
+            <p><strong>Use the original uBlock Origin.</strong> Mozilla Add-ons is the normal installation route. The signed XPI is an official package alternative, primarily for desktop Firefox.</p>
+            <ol>
+              <li>Open the official uBlock Origin page in Firefox and select <strong>Add to Firefox</strong>.</li>
+              <li>Review the permission prompt and confirm installation.</li>
+              <li>Alternatively, download the signed XPI from the latest official GitHub release and open it in desktop Firefox.</li>
+            </ol>
+            <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Firefox Add-ons ↗</a>
+            <a class="btn secondary small" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Find signed Firefox XPI ↗</a>
+            <details style="margin-top:12px"><summary>Extra: uBlock Origin Lite for Firefox</summary><p>Lite is a separate Manifest V3 edition with fewer advanced filtering controls than the original.</p><a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin-lite/" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a></details>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Brave · Desktop</summary>
+          <div class="tutorial-body">
+            <p><strong>Brave provides its own hosted installation route for selected Manifest V2 extensions, including uBlock Origin.</strong></p>
+            <ol>
+              <li>Open <code>brave://settings/extensions/v2</code> inside Brave.</li>
+              <li>Find uBlock Origin and enable/install it from Brave's catalog.</li>
+              <li>Alternatively, download the official signed Chromium CRX from the uBlock Origin release page.</li>
+            </ol>
+            <a class="btn small" href="https://brave.com/blog/brave-shields-manifest-v3/" target="_blank" rel="noopener noreferrer">Brave's MV2 extension information ↗</a>
+            <a class="btn secondary small" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Official signed CRX release ↗</a>
+            <details style="margin-top:12px"><summary>Extra: uBlock Origin Lite for Brave</summary><p>Use the Lite edition only if you specifically want the MV3 version. It does not include all advanced controls and filtering capabilities of original uBO.</p><a class="btn small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a></details>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Helium · Chromium browser with uBO included</summary>
+          <div class="tutorial-body">
+            <p><strong>Helium includes a Helium-specific fork of uBlock Origin.</strong> It ships with its own filters, defaults and CNAME uncloaking. Because it is maintained separately from upstream uBO, its bundled build can lag the newest upstream release by a few versions. You do not need to install another copy unless you specifically want the newest upstream build.</p>
+            <ol>
+              <li>Keep using the built-in blocker if it meets your needs.</li>
+              <li>To try the newest upstream build, download the signed Chromium CRX from the official uBlock Origin release.</li>
+              <li>Use uBlock Origin Lite only if you specifically prefer the separate MV3 edition.</li>
+            </ol>
+            <a class="btn small" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Official signed Chromium CRX ↗</a>
+            <a class="btn secondary small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a>
+            <p class="mini-note">Helium's included blocker is a Helium-maintained fork, not simply a promise that its bundled version is always identical to the latest upstream release. Check Helium's own release notes for bundled changes.</p>
+            <a href="https://github.com/imputnet/helium" target="_blank" rel="noopener noreferrer">Helium source and components ↗</a>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Other Chromium browsers with uBO preinstalled</summary>
+          <div class="tutorial-body">
+            <p>If your browser ships with uBlock Origin already installed, start with that bundled copy. A browser-maintained build may be a few upstream versions behind the latest release.</p>
+            <ol>
+              <li>Open the browser's Extensions page and check that uBlock Origin is present and enabled.</li>
+              <li>To install the latest upstream build, use the signed Chromium CRX from the official releases.</li>
+              <li>Alternatively, install uBlock Origin Lite from the Chrome Web Store if that is the version you prefer.</li>
+            </ol>
+            <a class="btn small" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Official signed Chromium CRX ↗</a>
+            <a class="btn secondary small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a>
+            <p class="mini-note">Only use this group when the browser's vendor confirms that uBO is bundled. Do not assume a Chromium browser includes it.</p>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>LibreWolf and other Gecko browsers with uBO included</summary>
+          <div class="tutorial-body">
+            <p><strong>LibreWolf includes uBlock Origin by default.</strong> If your Gecko-based browser bundles uBO, you can keep using the included version. The bundled build may not always be the latest upstream release.</p>
+            <ol>
+              <li>Check the browser's Add-ons page to confirm uBlock Origin is installed and enabled.</li>
+              <li>To update to the latest upstream version, use Mozilla Add-ons or download the signed Firefox XPI from the official uBO release.</li>
+            </ol>
+            <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Firefox Add-ons ↗</a>
+            <a class="btn secondary small" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Official signed Firefox XPI ↗</a>
+            <details style="margin-top:12px"><summary>Extra: uBlock Origin Lite for Firefox</summary><p>Lite is a separate, less powerful edition than the original uBO.</p><a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin-lite/" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a></details>
+            <p><a href="https://librewolf.net/docs/faq/" target="_blank" rel="noopener noreferrer">LibreWolf's documentation confirming included uBO ↗</a></p>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Chrome, Edge and Chromium browsers without Manifest V2</summary>
+          <div class="tutorial-body">
+            <p><strong>Install uBlock Origin Lite.</strong> The original uBO is a Manifest V2 extension and will not run when the browser has removed MV2 support.</p>
+            <ol>
+              <li>Open the official uBlock Origin Lite listing in your browser.</li>
+              <li>Select the browser's install button (for example, <strong>Add to Chrome</strong> or <strong>Get</strong>).</li>
+              <li>Confirm the browser's extension prompt.</li>
+            </ol>
+            <a class="btn small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite for Chromium ↗</a>
+            <a class="btn secondary small" href="https://microsoftedge.microsoft.com/addons/detail/ublock-origin-lite/cimighlppcgcoapaliogpjjdehbnofhn" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite for Edge ↗</a>
+            <p class="mini-note">Lite is not identical to original uBO. It has fewer advanced filtering controls, uses Manifest V3's declarative rules, and some advanced filter features cannot be reproduced.</p>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Safari · macOS, iPhone and iPad</summary>
+          <div class="tutorial-body">
+            <p><strong>Use uBlock Origin Lite for Safari.</strong> The App Store edition is a Safari extension, not an extension that installs into every WebKit browser.</p>
+            <ol>
+              <li>Install uBlock Origin Lite from the App Store.</li>
+              <li>On iPhone/iPad, open Settings → Apps → Safari → Extensions and enable it.</li>
+              <li>On Mac, open Safari → Settings → Extensions and enable it.</li>
+            </ol>
+            <a class="btn small" href="https://apps.apple.com/us/app/ublock-origin-lite/id6745342698" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a>
+            <a class="btn secondary small" href="https://support.apple.com/guide/iphone/get-extensions-iphab0432bf6/ios" target="_blank" rel="noopener noreferrer">Apple's iPhone setup guide ↗</a>
+            <p class="mini-note">uBlock Origin Lite is less powerful than the original uBO in advanced filtering. It is the official uBlock extension option for Safari.</p>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Android browsers without extension support</summary>
+          <div class="tutorial-body">
+            <p>Chrome for Android does not provide a normal desktop Chrome Web Store extension installation flow. For the full original uBO, use Firefox for Android.</p>
+            <ol>
+              <li>Install or open Firefox for Android.</li>
+              <li>Open the official uBlock Origin listing in Firefox.</li>
+              <li>Tap Add to Firefox and confirm.</li>
+            </ol>
+            <a class="btn small" href="https://www.mozilla.org/firefox/browsers/mobile/android/" target="_blank" rel="noopener noreferrer">Get Firefox for Android ↗</a>
+            <a class="btn secondary small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Get original uBlock Origin ↗</a>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Other WebKit browsers, smart TVs and devices without extensions</summary>
+          <div class="tutorial-body">
+            <p>WebKit is an engine, not a universal extension store. Safari's App Store extension does not automatically install into every WebKit-based browser. Smart TVs, consoles and locked-down browsers often provide no supported extension system.</p>
+            <p>If the browser has no compatible extension store or official extension-loading feature, there is no verified uBlock installation route. Do not install repackaged extension files or unofficial APKs.</p>
+            <a class="btn small" href="https://apps.apple.com/us/app/ublock-origin-lite/id6745342698" target="_blank" rel="noopener noreferrer">Safari: uBlock Origin Lite ↗</a>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Opera and Opera GX</summary>
+          <div class="tutorial-body">
+            <p>The official uBlock Origin release page lists Opera Add-ons as an installation route for the original extension. Compatibility depends on the current Opera build and extension-store status.</p>
+            <ol><li>Open the official Opera Add-ons listing.</li><li>Select Add to Opera and confirm the prompt.</li></ol>
+            <a class="btn small" href="https://addons.opera.com/en/extensions/details/ublock/" target="_blank" rel="noopener noreferrer">Get original uBlock Origin for Opera ↗</a>
+            <a class="btn secondary small" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Official signed Chromium CRX ↗</a>
+          </div>
+        </details>
+
+      </div>
+    </details>
+  </section>
+  <section class="section" id="manual">
+    <div class="section-heading"><div><h2 class="section-title">Advanced downloads</h2><p class="section-intro">For users who specifically need official package files. These are not the recommended route for most devices.</p></div></div>
+    <details class="panel">
+      <summary>Show official release packages (advanced)</summary>
+      <div class="details-content">
+        <p id="release-status" style="color:var(--muted);font-size:10px">Checking the latest stable CRX, ZIP and signed XPI assets from GitHub…</p>
+        <p style="color:var(--muted);font-size:10px">Official signed packages are retrieved dynamically from the latest stable GitHub release. The Chromium CRX is for compatible Chromium browsers; the signed Firefox XPI is for Firefox and compatible Gecko browsers. These files cannot add Manifest V2 support to a browser which has removed it.</p>
+        <div class="guide-action">
+          <a class="btn" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Latest original uBO release ↗</a>
+          <a class="btn secondary" data-release-asset="chromiumCrx" href="https://github.com/gorhill/uBlock/releases/latest">Signed Chromium CRX ↗</a>
+          <a class="btn secondary" data-release-asset="chromiumZip" href="https://github.com/gorhill/uBlock/releases/latest">Chromium ZIP package ↗</a>
+          <a class="btn secondary" data-release-asset="firefoxXpi" href="https://github.com/gorhill/uBlock/releases/latest">Signed Firefox XPI ↗</a>
+          <a class="btn secondary" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Firefox Add-ons ↗</a>
+          <a class="btn secondary" href="https://github.com/uBlockOrigin/uBOL-home/releases/latest" target="_blank" rel="noopener noreferrer">Latest uBO Lite release ↗</a>
+          <a class="btn ghost" href="https://github.com/gorhill/uBlock/wiki/How-to-install-uBlock-Origin" target="_blank" rel="noopener noreferrer">Official installation notes ↗</a>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-heading"><div><h2 class="section-title">Quick answers</h2></div></div>
+    <div class="faq-list">
+      <details class="faq"><summary>Does this website install the extension automatically?</summary><p>No. It opens the official browser store or App Store. The browser or operating system controls the final installation and permission prompts.</p></details>
+      <details class="faq"><summary>Why does the page sometimes recommend uBlock Origin Lite?</summary><p>The original uBO is a Manifest V2 extension. Some browsers have removed or restricted MV2. uBOL is a separate Manifest V3 edition and is the official uBlock option for Safari. It has fewer advanced filtering capabilities than the original.</p></details>
+      <details class="faq"><summary>Does uBlock Origin Lite block nothing but basic ads?</summary><p>No. It blocks ads, trackers, and other unwanted content using filter rules. It is not a weak or fake extension; it is a deliberately streamlined version. Its limitations concern advanced filtering controls and some filter capabilities that cannot be reproduced through the Manifest V3 APIs.</p></details>
+      <details class="faq"><summary>Why can't I use the Safari version in Chrome on iPhone?</summary><p>Safari extensions are installed and managed by Safari. They do not become extensions for Chrome, Firefox, or other iOS browser apps.</p></details>
+      <details class="faq"><summary>What does browser detection do?</summary><p>It reads the browser's local user-agent and, where available, Brave's browser detection API. Detection is only a recommendation. It cannot reliably determine every exact browser version, extension policy, or managed-device restriction.</p></details>
+    </div>
+  </section>
+
+  <section class="section" id="credits">
+    <div class="section-heading"><div><h2 class="section-title">Credits, copyright & license</h2><p class="section-intro">This is an independent installation guide, not the uBlock Origin project.</p></div></div>
+    <div class="credits">
+      <article class="credit-panel"><h3>Full credit to Raymond Hill (gorhill) and contributors</h3><p>uBlock Origin and uBlock Origin Lite are created by Raymond Hill, known as <strong>gorhill</strong>, with contributions from the open-source community. All credit for their code, names, and projects belongs to their respective creators and contributors.</p></article>
+      <article class="credit-panel"><h3>Copyright & GNU GPL v3.0</h3><p>The projects are free, open-source software released under the GNU General Public License v3.0. Copyright remains with its respective holders. This site does not claim ownership or repackage official extension files. Read the <a href="https://github.com/gorhill/uBlock/blob/master/LICENSE.txt" target="_blank" rel="noopener noreferrer">uBO license</a> and <a href="https://github.com/uBlockOrigin/uBOL-home/blob/main/LICENSE.txt" target="_blank" rel="noopener noreferrer">uBOL license</a>.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Independent, unofficial guide · Not affiliated with or endorsed by Raymond Hill or the uBlock Origin project.</span>
+    <div class="footer-links">
+      <a href="https://github.com/Joanmonito65/Get-uBlock-Origin" target="_blank" rel="noopener noreferrer">This website's open-source code ↗</a>
+      <a href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener noreferrer">Original uBO source</a>
+      <a href="https://github.com/uBlockOrigin/uBOL-home" target="_blank" rel="noopener noreferrer">uBO Lite source</a>
+      <a href="https://github.com/gorhill/uBlock/wiki" target="_blank" rel="noopener noreferrer">uBO Wiki</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const themeButtons = Array.from(document.querySelectorAll("[data-theme-choice]"));
+  const validThemes = new Set(["blue", "red-light", "red-dark"]);
+  function applyTheme(theme) {
+    if (!validThemes.has(theme)) theme = "blue";
+    document.body.dataset.theme = theme;
+    themeButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme)));
+    try { localStorage.setItem("uBoGuideTheme", theme); } catch (_) {}
+  }
+  let storedTheme = "blue";
+  try { storedTheme = localStorage.getItem("uBoGuideTheme") || "blue"; } catch (_) {}
+  applyTheme(storedTheme);
+  themeButtons.forEach((button) => button.addEventListener("click", () => applyTheme(button.dataset.themeChoice)));
+
+  const URLS = {
+    uboFirefox: "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/",
+    ubolFirefox: "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin-lite/",
+    ubolChrome: "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
+    ubolEdge: "https://microsoftedge.microsoft.com/addons/detail/ublock-origin-lite/cimighlppcgcoapaliogpjjdehbnofhn",
+    ubolSafari: "https://apps.apple.com/us/app/ublock-origin-lite/id6745342698",
+    opera: "https://addons.opera.com/en/extensions/details/ublock/",
+    braveInternal: "brave://settings/extensions/v2",
+    appleIOS: "https://support.apple.com/guide/iphone/get-extensions-iphab0432bf6/ios",
+    appleMac: "https://support.apple.com/guide/safari/change-extensions-settings-sfri32153/mac",
+    mozillaAndroid: "https://support.mozilla.org/en-US/kb/find-and-install-add-ons-firefox-android",
+    firefoxAndroid: "https://www.mozilla.org/firefox/browsers/mobile/android/",
+    releases: "https://github.com/gorhill/uBlock/releases/latest"
+  };
+
+  function detectOS(ua) {
+    const touchMac = /Macintosh|Mac OS X/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+    if (/iPhone|iPad|iPod/i.test(ua) || touchMac) return {name: touchMac ? "iPadOS" : (/iPad/i.test(ua) ? "iPadOS" : "iOS"), family:"ios", icon:"▣"};
+    if (/Android/i.test(ua)) return {name:"Android",family:"android",icon:"▣"};
+    if (/CrOS/i.test(ua)) return {name:"ChromeOS",family:"chromeos",icon:"▣"};
+    if (/Windows/i.test(ua)) return {name:"Windows",family:"desktop",icon:"▦"};
+    if (/Mac OS X|Macintosh/i.test(ua)) return {name:"macOS",family:"mac",icon:"▦"};
+    if (/FreeBSD|OpenBSD|NetBSD/i.test(ua)) return {name:"BSD",family:"bsd",icon:"▦"};
+    if (/Linux|X11/i.test(ua)) return {name:"Linux",family:"desktop",icon:"▦"};
+    return {name:"Unknown operating system",family:"unknown",icon:"⌁"};
+  }
+
+  function getBrandString() {
+    try {
+      return (navigator.userAgentData && Array.isArray(navigator.userAgentData.brands))
+        ? navigator.userAgentData.brands.map(item => item.brand).join(" ")
+        : "";
+    } catch (_) { return ""; }
+  }
+
+  function detectBrowser(ua) {
+    const identity = ua + " " + getBrandString();
+    // Check fork names before generic Chrome/Chromium tokens.
+    if (/Helium/i.test(identity)) return "Helium";
+    if (/LibreWolf/i.test(identity)) return "LibreWolf";
+    if (/Brave/i.test(identity)) return "Brave";
+    if (/EdgA?\/|EdgiOS\//i.test(identity)) return "Edge";
+    if (/OPiOS\//i.test(identity) || /OPR\/|Opera/i.test(identity)) return "Opera";
+    if (/Vivaldi/i.test(identity)) return "Vivaldi";
+    if (/SamsungBrowser/i.test(identity)) return "Samsung Internet";
+    if (/FxiOS\//i.test(identity) || /Firefox\//i.test(identity)) return "Firefox";
+    if (/CriOS\//i.test(identity)) return "Chrome";
+    if (/Chrome\//i.test(identity) && !/Chromium/i.test(identity)) return "Chrome";
+    if (/Chromium\//i.test(identity)) return "Chromium";
+    if (/Safari\//i.test(identity) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox/i.test(identity)) return "Safari";
+    return "Unknown browser";
+  }
+
+  function makeCard(index, item, featured) {
+    const card = document.createElement("article");
+    card.className = "guide-card" + (featured ? " featured" : "");
+    const kicker = document.createElement("div");
+    kicker.className = "guide-kicker";
+    kicker.textContent = index === 0 ? "✦ Recommended installation" : "↗ Alternative official route";
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    const summary = document.createElement("p");
+    summary.className = "summary";
+    summary.textContent = item.summary;
+
+    const steps = document.createElement("ol");
+    steps.className = "guide-steps";
+    item.steps.forEach((step, i) => {
+      const li = document.createElement("li");
+      const dot = document.createElement("span");
+      dot.className = "step-dot";
+      dot.textContent = String(i + 1).padStart(2, "0");
+      const text = document.createElement("span");
+      text.textContent = step;
+      li.append(dot, text);
+      steps.append(li);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "guide-action";
+    item.actions.forEach((action) => {
+      const a = document.createElement("a");
+      a.className = "btn" + (action.secondary ? " secondary" : "");
+      a.href = action.href || URLS.releases;
+      a.textContent = action.label;
+      if (action.asset) {
+        a.dataset.releaseAsset = action.asset;
+        a.href = URLS.releases;
+        a.title = "Open the official releases page if the direct package is not yet available";
+      } else if (action.copy) {
+        a.href = "#";
+        a.addEventListener("click", async (event) => {
+          event.preventDefault();
+          let copied = false;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(action.copy);
+              copied = true;
+            }
+          } catch (_) {}
+          if (!copied) {
+            const field = document.createElement("textarea");
+            field.value = action.copy;
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.append(field);
+            field.select();
+            try { copied = document.execCommand("copy"); } catch (_) {}
+            field.remove();
+          }
+          a.textContent = copied ? "Copied — paste in Brave's address bar" : "Copy this: " + action.copy;
+        });
+      } else {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      actions.append(a);
+    });
+
+    card.append(kicker, title, summary, steps, actions);
+    if (item.note) {
+      const note = document.createElement("div");
+      note.className = "mini-note";
+      note.textContent = item.note;
+      card.append(note);
+    }
+    return card;
+  }
+
+  function guide(title, summary, steps, actions, note) {
+    return {title, summary, steps, actions, note};
+  }
+
+  const liteFirefoxGuide = guide(
+    "Install uBlock Origin Lite in Firefox",
+    "A separate Manifest V3 version for Firefox, available as an optional alternative.",
+    ["Open the official uBlock Origin Lite listing in Firefox.", "Choose Add to Firefox and confirm the permission prompt.", "Open its settings to choose the filtering mode."],
+    [{label:"Get uBlock Origin Lite for Firefox ↗", href:URLS.ubolFirefox}],
+    "Lite has fewer advanced filtering capabilities and controls than the original uBlock Origin."
+  );
+
+  function getSetup(os, browser) {
+    const signedXpi = {label:"Download signed Firefox XPI ↗", asset:"firefoxXpi"};
+    const signedCrx = {label:"Download signed Chromium CRX ↗", asset:"chromiumCrx"};
+    const liteChromeAction = {label:"Download uBlock Origin Lite ↗", href:URLS.ubolChrome};
+    const firefoxStore = guide(
+      "Download from the Firefox Add-ons store",
+      "Install the original, full-featured uBlock Origin from Mozilla's official add-on store.",
+      ["Open the official uBlock Origin listing in Firefox.", "Select Add to Firefox.", "Review the permission prompt and confirm installation."],
+      [{label:"Install from Firefox Add-ons ↗", href:URLS.uboFirefox}],
+      "This is the normal and simplest installation route for Firefox."
+    );
+    const firefoxXpi = guide(
+      "Download the signed Firefox XPI",
+      "Use the official signed extension package published by Raymond Hill.",
+      ["Download the latest signed Firefox XPI from the official uBlock Origin GitHub release.", "Open the downloaded XPI in desktop Firefox.", "Review the install prompt and confirm."],
+      [signedXpi],
+      "The signed XPI is intended for Firefox-compatible Gecko browsers. The Mozilla Add-ons store is the easier choice, especially on Android."
+    );
+    const braveStore = guide(
+      "Download with Brave",
+      "Brave hosts uBlock Origin in its own Manifest V2 extensions catalog, separately from the Chrome Web Store.",
+      ["Copy Brave's built-in extensions page address.", "Paste it into Brave's address bar and press Enter.", "Find uBlock Origin in Brave's catalog and enable/install it."],
+      [{label:"Copy Brave install-page address", copy:URLS.braveInternal}],
+      "A normal website cannot open a brave:// page directly. This button copies the official Brave address for you."
+    );
+    const chromiumCrx = guide(
+      "Download the signed Chromium CRX",
+      "Get the official Chromium package directly from the latest stable uBlock Origin release.",
+      ["Download the signed CRX package.", "Open your browser's Extensions page.", "If your browser allows it, drag the downloaded CRX onto that page and follow the browser prompt."],
+      [signedCrx],
+      "Some browsers block external CRX installation. Never disable browser security protections to force an install."
+    );
+    const liteChromium = guide(
+      "Download uBlock Origin Lite",
+      "The recommended uBlock extension for Chromium browsers that no longer support the original Manifest V2 extension.",
+      ["Open the official uBlock Origin Lite Chrome Web Store listing.", "Choose Add to Chrome (or the browser's equivalent button).", "Confirm the browser's extension prompt."],
+      [liteChromeAction],
+      "Lite is a separate Manifest V3 extension. It does not restore the original uBO's full advanced filtering controls."
+    );
+    const safariLite = guide(
+      "Download uBlock Origin Lite for Safari",
+      "Safari's official uBlock extension is uBlock Origin Lite, distributed through Apple's App Store.",
+      ["Install uBlock Origin Lite from the App Store.", "Open Safari settings and select Extensions.", "Enable uBlock Origin Lite."],
+      [{label:"Download uBlock Origin Lite ↗", href:URLS.ubolSafari}],
+      "The Safari App Store extension works in Safari; it does not become an extension for every WebKit browser."
+    );
+    const firefoxAndroid = guide(
+      "Use Firefox for Android to install uBlock Origin",
+      "Android Chrome does not support the normal desktop extension installation flow. Firefox for Android supports the original uBO add-on.",
+      ["Install or open Firefox for Android.", "Open the official uBlock Origin listing in Firefox.", "Tap Add to Firefox and confirm."],
+      [{label:"Get Firefox for Android ↗", href:URLS.firefoxAndroid}, {label:"Install original uBlock Origin ↗", href:URLS.uboFirefox, secondary:true}],
+      "This installs uBO in Firefox for Android, not inside Chrome for Android."
+    );
+
+    // Safari extension availability on iOS/iPadOS is app-specific.
+    if (os.family === "ios") {
+      if (browser === "Safari" || browser === "Unknown browser") {
+        return {
+          browserLabel: browser === "Safari" ? "Safari" : "Safari-compatible route",
+          prebuilt: "",
+          guides: [safariLite],
+          extras: []
+        };
+      }
+      return {
+        browserLabel: browser,
+        prebuilt: "This browser cannot use Safari's installed extension. To use uBlock on iPhone or iPad, switch to Safari and install uBlock Origin Lite there.",
+        guides: [guide(
+          "Use Safari to install uBlock Origin Lite",
+          "The official App Store extension is for Safari only; it cannot be shared with Chrome, Firefox or other iOS browser apps.",
+          ["Open Safari on your iPhone or iPad.", "Install uBlock Origin Lite from the App Store.", "Enable it in Settings → Apps → Safari → Extensions."],
+          [{label:"Get uBlock Origin Lite for Safari ↗", href:URLS.ubolSafari}, {label:"Apple's setup guide ↗", href:URLS.appleIOS, secondary:true}]
+        )],
+        extras: []
+      };
+    }
+
+    // Android browser support is different from desktop extension support.
+    if (os.family === "android") {
+      if (browser === "Firefox") {
+        return {browserLabel:browser, prebuilt:"", guides:[firefoxStore, firefoxXpi], extras:[liteFirefoxGuide]};
+      }
+      return {browserLabel:browser, prebuilt:"Most Android browsers do not use the desktop extension installation flow. Firefox for Android is the verified simple route for the original uBlock Origin.", guides:[firefoxAndroid], extras:[]};
+    }
+
+    if (browser === "Firefox") {
+      return {browserLabel:browser, prebuilt:"", guides:[firefoxStore, firefoxXpi], extras:[liteFirefoxGuide]};
+    }
+
+    if (browser === "Brave") {
+      return {
+        browserLabel:browser,
+        prebuilt:"",
+        guides:[braveStore, chromiumCrx],
+        extras:[guide(
+          "Extra: Download uBlock Origin Lite",
+          "Use the separate Lite edition if you specifically want the Manifest V3 version.",
+          ["Open the official Chrome Web Store listing in Brave.", "Select Add to Brave and confirm."],
+          [{label:"Get uBlock Origin Lite ↗", href:URLS.ubolChrome}],
+          "Lite has fewer advanced filtering features than original uBO."
+        )]
+      };
+    }
+
+    if (browser === "Helium" || browser === "ChromiumBundled") {
+      return {
+        browserLabel: browser === "ChromiumBundled" ? "Chromium browser with bundled uBO" : "Helium",
+        prebuilt: browser === "Helium"
+          ? "Helium already includes a Helium-specific uBlock Origin fork with its own filters and defaults. That bundled build is maintained separately and may be a few versions behind the newest upstream uBO. You do not need to install a second copy unless you specifically want the newest upstream build."
+          : "Your selected browser is identified as shipping with uBlock Origin. The bundled build may not always be the latest upstream release. Check that the included extension is enabled before installing another copy.",
+        guides:[chromiumCrx, guide(
+          "Download uBlock Origin Lite",
+          "An optional Manifest V3 alternative for Chromium browsers.",
+          ["Open the official Chrome Web Store listing.", "Select Add to Chrome or the browser's equivalent.", "Confirm installation."],
+          [liteChromeAction],
+          "Lite is less powerful than the original in advanced filtering and per-site controls."
+        )],
+        extras:[]
+      };
+    }
+
+    if (browser === "LibreWolf" || browser === "GeckoBundled") {
+      return {
+        browserLabel: browser === "GeckoBundled" ? "Gecko browser with bundled uBO" : "LibreWolf",
+        prebuilt: "uBlock Origin is included with LibreWolf by default. Its included build is maintained as part of the browser and may not always be the newest upstream release. If you want to update to the latest upstream version, use Mozilla Add-ons or the signed Firefox XPI.",
+        guides:[firefoxStore, firefoxXpi],
+        extras:[liteFirefoxGuide]
+      };
+    }
+
+    if (browser === "Opera") {
+      return {
+        browserLabel:browser,
+        prebuilt:"",
+        guides:[
+          guide("Download from Opera Add-ons", "The official uBlock Origin release page lists Opera Add-ons as an installation route.", ["Open the official Opera Add-ons listing.", "Choose Add to Opera and confirm the prompt.", "Check that your installed Opera version still supports the extension."], [{label:"Get original uBlock Origin for Opera ↗", href:URLS.opera}]),
+          chromiumCrx
+        ],
+        extras:[guide("Extra: Download uBlock Origin Lite", "An optional Manifest V3 edition for Opera if supported by the store.", ["Open the Chrome Web Store Lite listing.", "Choose Add to Opera if offered.", "Confirm the prompt."], [liteChromeAction])]
+      };
+    }
+
+    // Current Chrome and Edge consumer builds, and other browsers explicitly
+    // identified as lacking MV2 support, receive only the Lite recommendation.
+    if (browser === "Chrome" || browser === "Edge" || browser === "Vivaldi" || browser === "NoMV2") {
+      return {
+        browserLabel:browser,
+        prebuilt:"",
+        guides:[guide(
+          "Download uBlock Origin Lite",
+          "Your browser does not support the original Manifest V2 uBlock Origin. Lite is the compatible official uBlock option.",
+          ["Open the official uBlock Origin Lite listing.", "Select Add to Chrome or Get, depending on the browser.", "Confirm the browser's extension prompt."],
+          [{label:browser === "Edge" ? "Download uBlock Origin Lite for Edge ↗" : "Download uBlock Origin Lite ↗", href:browser === "Edge" ? URLS.ubolEdge : URLS.ubolChrome}],
+          "This setup has one recommended route. Installing a CRX or ZIP cannot restore Manifest V2 support."
+        )],
+        extras:[]
+      };
+    }
+
+    if (browser === "Safari" || (os.family === "mac" && browser === "Unknown browser")) {
+      return {browserLabel:browser, prebuilt:"", guides:[safariLite], extras:[]};
+    }
+
+    // Unknown Chromium-style browsers get the safe MV3 option instead of a
+    // misleading original-uBO/Firefox recommendation.
+    return {
+      browserLabel:browser,
+      prebuilt:"",
+      guides:[guide(
+        "Download uBlock Origin Lite",
+        "For an unidentified or unsupported browser, Lite is the safer recommendation only if the browser supports its extension store.",
+        ["Open the official Chrome Web Store listing in your browser.", "If the listing offers installation, select the install button.", "Confirm the browser's prompt. If it reports incompatibility, this browser has no verified uBlock route."],
+        [liteChromeAction],
+        "If your browser includes original uBO by default, choose the matching preinstalled-browser option above instead."
+      )],
+      extras:[]
+    };
+  }
+
+  function renderExtraTutorials(items) {
+    const panel = $("extra-for-setup");
+    const content = $("extra-for-setup-content");
+    content.replaceChildren();
+    if (!items || !items.length) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    items.forEach((item, index) => content.append(makeCard(index, item, index === 0)));
+  }
+
+  let releaseRequest = null;
+  function fetchLatestRelease() {
+    if (!releaseRequest) {
+      releaseRequest = fetch("https://api.github.com/repos/gorhill/uBlock/releases/latest", {
+        cache:"no-store",
+        headers:{"Accept":"application/vnd.github+json"}
+      }).then(response => {
+        if (!response.ok) throw new Error("GitHub returned " + response.status);
+        return response.json();
+      });
+    }
+    return releaseRequest;
+  }
+
+  async function applyReleaseAssets() {
+    const links = Array.from(document.querySelectorAll("[data-release-asset]"));
+    if (!links.length) return;
+    try {
+      const release = await fetchLatestRelease();
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const selected = {
+        chromiumCrx: assets.find(asset => /\.chromium\.crx$/i.test(asset.name)),
+        chromiumZip: assets.find(asset => /\.chromium\.zip$/i.test(asset.name)),
+        firefoxXpi: assets.find(asset => /\.firefox\.signed\.xpi$/i.test(asset.name))
+      };
+      links.forEach(link => {
+        const asset = selected[link.dataset.releaseAsset];
+        if (asset && asset.browser_download_url) {
+          link.href = asset.browser_download_url;
+          link.removeAttribute("title");
+          link.dataset.releaseVersion = release.tag_name || "";
+          link.textContent = link.textContent.replace(" ↗", " (" + (release.tag_name || "latest") + ") ↗");
+          link.removeAttribute("data-release-asset");
+        } else {
+          link.href = URLS.releases;
+          link.title = "This asset was not found in the latest stable release. Open the official release page instead.";
+        }
+      });
+      const releaseNote = $("release-status");
+      if (releaseNote) releaseNote.textContent = "Latest stable release: " + (release.tag_name || "available") + " · Official GitHub assets";
+    } catch (error) {
+      links.forEach(link => {
+        link.href = URLS.releases;
+        link.title = "Could not check the latest release. Open the official GitHub releases page to choose the signed package.";
+      });
+      const releaseNote = $("release-status");
+      if (releaseNote) releaseNote.textContent = "GitHub could not be reached. Open the official releases page to choose the signed package.";
+    }
+  }
+
+  let detectedBrowser = "Unknown browser";
+  let osInfo = detectOS(navigator.userAgent || "");
+  function renderRecommendations(browser, isManual) {
+    const setup = getSetup(osInfo, browser);
+    const grid = $("recommend-grid");
+    grid.classList.toggle("single", setup.guides.length === 1);
+    grid.replaceChildren(...setup.guides.map((item, index) => makeCard(index, item, index === 0)));
+    const prebuilt = $("prebuilt-note");
+    if (setup.prebuilt) {
+      prebuilt.hidden = false;
+      prebuilt.replaceChildren();
+      const strong = document.createElement("strong");
+      strong.textContent = browser === "Helium" || browser === "ChromiumBundled" || browser === "LibreWolf" || browser === "GeckoBundled"
+        ? "Already included in this browser"
+        : "Important for this setup";
+      const p = document.createElement("p");
+      p.textContent = setup.prebuilt;
+      prebuilt.append(strong, p);
+    } else {
+      prebuilt.hidden = true;
+      prebuilt.replaceChildren();
+    }
+    renderExtraTutorials(setup.extras);
+    $("detected-setup").textContent = setup.browserLabel + " · " + osInfo.name + (isManual ? " · selected manually" : "");
+    $("device-icon").textContent = osInfo.icon;
+    $("detection-state").textContent = isManual ? "Manual selection" : (browser === "Unknown browser" ? "Best guess" : "Detected locally");
+    $("detect-note").textContent = browser === "Chrome"
+      ? "Some Chromium forks (including Helium in some builds) look like Chrome to websites. If this is Helium, choose Helium in the selector above."
+      : "Recommendations are based on browser family. The exact version, build and extension policy can still affect compatibility.";
+    applyReleaseAssets();
+  }
+
+  async function initializeDetection() {
+    const ua = navigator.userAgent || "";
+    osInfo = detectOS(ua);
+    detectedBrowser = detectBrowser(ua);
+    if (detectedBrowser === "Chrome" || detectedBrowser === "Chromium" || detectedBrowser === "Unknown browser") {
+      if (navigator.brave && typeof navigator.brave.isBrave === "function") {
+        try { if (await navigator.brave.isBrave()) detectedBrowser = "Brave"; } catch (_) {}
+      }
+    }
+    const override = $("browser-override");
+    override.value = "auto";
+    renderRecommendations(detectedBrowser, false);
+    override.addEventListener("change", () => {
+      const value = override.value;
+      const manual = value !== "auto";
+      renderRecommendations(manual ? value : detectedBrowser, manual);
+    });
+  }
+
+  $("show-all-guides").addEventListener("click", () => {
+    const all = document.querySelector("#all-tutorials > details");
+    all.open = true;
+    all.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  initializeDetection();
+})();
+</script>
+</body>
+</html>
