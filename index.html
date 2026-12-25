@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1424">
+<meta name="description" content="Find the right official uBlock Origin or uBlock Origin Lite installation guide for your browser, device, and operating system.">
+<title>uBlock Origin — Every-device Installation Guide</title>
+<style>
+[hidden]{display:none!important}
+
+:root {
+  color-scheme: dark;
+  --bg:#08111f; --bg-glow:rgba(37,111,190,.19);
+  --panel:#101d30; --panel-2:#152640; --panel-3:#1c304c;
+  --line:#293e5b; --line-strong:#37618e;
+  --text:#f0f5fc; --muted:#a8b8ce; --faint:#7f93ad;
+  --accent:#58aaff; --accent-2:#2677c7; --accent-soft:rgba(66,154,240,.13);
+  --good:#8de0b2; --warn:#f3ca78; --bad:#f3a09b;
+  --shadow:0 22px 70px rgba(0,0,0,.28); --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 14% 0%,var(--bg-glow),transparent 38rem),var(--bg);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body[data-theme="red-light"]{color-scheme:light;--bg:#fff8f7;--bg-glow:rgba(209,45,59,.10);--panel:#fff;--panel-2:#fff0ef;--panel-3:#ffe4e2;--line:#ead4d2;--line-strong:#d66b70;--text:#271d20;--muted:#67575b;--faint:#89777b;--accent:#c72d3b;--accent-2:#a91f30;--accent-soft:rgba(204,45,59,.09);--good:#26764b;--warn:#93621b;--bad:#a52b2b;--shadow:0 20px 60px rgba(82,25,28,.09)}
+body[data-theme="red-dark"]{--bg:#130d12;--bg-glow:rgba(189,39,57,.17);--panel:#20171d;--panel-2:#2b1c24;--panel-3:#3a232c;--line:#50303a;--line-strong:#8d3d4c;--text:#fff0f1;--muted:#d2b9be;--faint:#a68d93;--accent:#ed5967;--accent-2:#b72f42;--accent-soft:rgba(227,65,83,.13);--good:#8dd6a7;--warn:#f0c477;--bad:#ff9c9c;--shadow:0 22px 70px rgba(0,0,0,.38)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1080px,calc(100% - 36px));margin:0 auto}
+.topbar{padding:19px 0 28px}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--text);font-weight:900;letter-spacing:-.04em}
+.brand-logo{width:45px;height:45px;object-fit:contain;flex:0 0 45px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.theme-picker{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.theme-btn{border:1px solid transparent;border-radius:8px;padding:7px 9px;background:transparent;color:var(--muted);font-size:10px;font-weight:800;cursor:pointer}
+.theme-btn[aria-pressed="true"]{border-color:var(--line-strong);background:var(--accent-soft);color:var(--text)}
+.source-link{font-size:11px;font-weight:800}
+main{padding-bottom:58px}
+.hero{padding:10px 0 20px}
+.eyebrow{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+h1{max-width:800px;margin:9px 0 12px;font-size:clamp(36px,7vw,62px);line-height:1.01;letter-spacing:-.065em}
+.hero-copy{max-width:760px;margin:0;color:var(--muted);font-size:14px}
+.notice{display:flex;gap:12px;align-items:flex-start;margin:18px 0 22px;padding:14px 16px;border:1px solid rgba(243,202,120,.32);border-radius:15px;background:rgba(150,103,25,.11)}
+.notice-icon{color:var(--warn);font-size:18px;line-height:1.35}
+.notice strong{display:block;color:var(--warn);font-size:12px}
+.notice p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.section{margin-top:36px;scroll-margin-top:20px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.section-title{margin:0 0 4px;font-size:23px;line-height:1.2;letter-spacing:-.045em}
+.section-intro{margin:0;color:var(--muted);font-size:11px}
+.detect-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.detect-left{display:flex;align-items:center;gap:11px;min-width:0}
+.detect-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid var(--line-strong);border-radius:11px;background:var(--accent-soft);color:var(--accent);font-size:17px}
+.detect-label{color:var(--faint);font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.detect-value{font-size:13px;font-weight:850}
+.detect-note{color:var(--muted);font-size:10px}
+.recommend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.recommend-grid.single{grid-template-columns:minmax(0,1fr)}.recommend-grid.single .guide-card{max-width:720px}.prebuilt-note{margin:0 0 13px;padding:13px 15px;border:1px solid var(--line-strong);border-radius:14px;background:var(--accent-soft)}.prebuilt-note strong{display:block;margin-bottom:3px;font-size:12px}.prebuilt-note p{margin:0;color:var(--muted);font-size:10px}.browser-override{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 13px;border:1px dashed var(--line-strong);border-radius:12px;background:var(--panel)}.browser-override label{color:var(--muted);font-size:10px;font-weight:750}.browser-override select{max-width:100%;min-height:34px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text);font:inherit;font-size:10px}.extra-panel{margin:0 0 14px}
+.guide-card{display:flex;flex-direction:column;min-width:0;padding:18px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--panel-2),var(--panel));box-shadow:0 10px 30px rgba(0,0,0,.10)}
+.guide-card.featured{border-color:var(--line-strong);background:linear-gradient(145deg,var(--accent-soft),var(--panel))}
+.guide-kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.guide-card h3{margin:7px 0 5px;font-size:19px;line-height:1.2;letter-spacing:-.035em}
+.guide-card .summary{margin:0 0 12px;color:var(--muted);font-size:11px}
+.guide-steps{display:grid;gap:8px;margin:0 0 15px;padding:0;list-style:none}
+.guide-steps li{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:10px}
+.step-dot{display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px;border-radius:7px;background:var(--panel-3);color:var(--accent);font-size:9px;font-weight:900}
+.guide-action{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:9px 13px;border:1px solid var(--accent-2);border-radius:10px;background:var(--accent-2);color:white;font-size:10px;font-weight:900;text-align:center;cursor:pointer}
+.btn:hover{filter:brightness(1.12);text-decoration:none}
+.btn.secondary{border-color:var(--line-strong);background:var(--panel-3);color:var(--text)}
+.btn.ghost{border-color:var(--line);background:transparent;color:var(--muted)}
+.btn.small{min-height:34px;padding:7px 10px;font-size:9px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.tag.full{border-color:rgba(60,171,110,.4);color:var(--good);background:rgba(60,171,110,.08)}
+.tag.lite{border-color:rgba(243,202,120,.4);color:var(--warn);background:rgba(243,202,120,.08)}
+.mini-note{margin-top:12px;padding:10px 12px;border-left:2px solid var(--accent);border-radius:0 9px 9px 0;background:var(--accent-soft);color:var(--muted);font-size:10px}
+.product-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare-item{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.compare-item h3{margin:0 0 6px;font-size:13px}
+.compare-item p{margin:0;color:var(--muted);font-size:10px}
+.compare-item ul{margin:9px 0 0;padding-left:17px;color:var(--muted);font-size:10px}
+details.panel{border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+details.panel>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;color:var(--text);cursor:pointer;font-size:12px;font-weight:850;list-style:none}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary:after{content:"+";color:var(--accent);font-size:20px;font-weight:500}
+details.panel[open]>summary:after{content:"−"}
+.details-content{padding:0 17px 17px}
+.tutorial-groups{display:grid;gap:10px}
+.tutorial-group{border:1px solid var(--line);border-radius:12px;background:var(--panel-2)}
+.tutorial-group>summary{padding:12px 14px;cursor:pointer;font-size:11px;font-weight:850;list-style:none}
+.tutorial-group>summary::-webkit-details-marker{display:none}
+.tutorial-group>summary:after{content:"＋";float:right;color:var(--accent)}
+.tutorial-group[open]>summary:after{content:"−"}
+.tutorial-body{padding:0 14px 14px;color:var(--muted);font-size:10px}
+.tutorial-body ol,.tutorial-body ul{padding-left:19px}
+.tutorial-body li{margin:5px 0}
+.tutorial-body .btn{margin-top:7px}
+.kb-note{margin-top:10px;color:var(--faint);font-size:9px}
+.browser-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.browser-item{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.browser-item h3{margin:0 0 5px;font-size:12px}
+.browser-item p{margin:0 0 7px;color:var(--muted);font-size:10px}
+.browser-item a{font-size:10px}
+.faq-list{display:grid;gap:8px}
+details.faq{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+details.faq summary{cursor:pointer;font-size:11px;font-weight:850}
+details.faq p{margin:8px 0 0;color:var(--muted);font-size:10px}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.credit-panel{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.credit-panel h3{margin:0 0 6px;font-size:12px}
+.credit-panel p{margin:0;color:var(--muted);font-size:10px}
+footer{padding:20px 0 30px;border-top:1px solid var(--line);color:var(--faint);font-size:9px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.footer-links a{color:var(--muted)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){.browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .wrap{width:min(100% - 26px,1080px)}.topbar{padding-top:14px}.header-tools{width:100%;justify-content:space-between}
+ .recommend-grid,.product-compare,.credits{grid-template-columns:1fr}
+ .section-heading{display:block}.section-intro{margin-top:4px}
+ .detect-card{align-items:flex-start}.browser-grid{grid-template-columns:1fr}
+ .guide-card{padding:15px}.guide-card h3{font-size:17px}
+ .theme-btn{padding:7px 8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.route-priority{margin:14px 0}.priority-list{display:grid;gap:10px;padding-left:22px}.priority-list li{padding-left:4px}.priority-list li strong{display:block;color:var(--text)}.priority-list li span{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}.setup-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.setup-selectors .browser-override{margin:0}
+.setup-selectors select{width:100%;max-width:100%}
+.guide-rank{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:4px 8px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--line-strong);color:var(--text);font-size:10px;font-weight:900;letter-spacing:.04em}
+.guide-kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.guide-card .guide-rank{margin-bottom:8px}
+.rank-list{display:grid;gap:8px}
+.rank-item{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.rank-item strong{display:block;color:var(--text)}
+.rank-item p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.tutorial-body details{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.tutorial-body details>summary{font-weight:800;color:var(--text)}
+.tutorial-body details .tutorial-body{padding:8px 2px}
+.tutorial-body code,.faq code{overflow-wrap:anywhere}
+@media(max-width:720px){.setup-selectors{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-theme="blue">
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="uBlock Origin installation guide">
+      <img class="brand-logo" src="https://raw.githubusercontent.com/gorhill/uBlock/master/src/img/ublock.svg" alt="uBlock Origin logo" width="45" height="45">
+      <span>uBlock Origin<small>Independent installation guide</small></span>
+    </a>
+    <div class="header-tools">
+      <div class="theme-picker" role="group" aria-label="Choose website theme">
+        <button class="theme-btn" data-theme-choice="blue" aria-pressed="true">Blue</button>
+        <button class="theme-btn" data-theme-choice="red-light" aria-pressed="false">Red / White</button>
+        <button class="theme-btn" data-theme-choice="red-dark" aria-pressed="false">Red / Dark</button>
+      </div>
+      <a class="source-link" href="https://github.com/Joanmonito65/Get-uBlock-Origin" target="_blank" rel="noopener noreferrer">⌘ Open source on GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="eyebrow">Install guide · Desktop, mobile & tablet</div>
+    <h1>Get the right uBlock for your device.</h1>
+    <p class="hero-copy">Find the best official installation route for your exact browser and device: desktop, laptop, phone, or tablet. Recommendations are ranked by ease and compatibility, with extra tutorials available when you need them. If a browser hides its identity, choose it manually.</p>
+    <div class="notice">
+      <div class="notice-icon">⚠</div>
+      <div><strong>uBlock Origin and uBlock Origin Lite are different extensions.</strong>
+        <p>The original uBlock Origin (uBO) is the full-featured version for compatible Firefox / Gecko browsers and Chromium builds that still support Manifest V2. uBlock Origin Lite (uBOL) is a separate Manifest V3 version for browsers that cannot run original uBO and the App Store option for Safari. Some browsers include their own uBO fork or bundled build; those can follow a separate update schedule.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="recommended">
+    <div class="section-heading">
+      <div><h2 class="section-title">Your best installation guides</h2><p class="section-intro">Two best routes for your exact browser and device. Use the selectors if your browser hides its identity.</p></div>
+      <span class="tag" id="detection-state">Detecting your setup…</span>
+    </div>
+    <div class="detect-card">
+      <div class="detect-left">
+        <div class="detect-icon" id="device-icon">⌁</div>
+        <div><div class="detect-label">Detected setup</div><div class="detect-value" id="detected-setup">Checking browser and device…</div><div class="detect-note" id="detect-note">Detection is a best-effort hint. It cannot read your exact extension policy.</div></div>
+      </div>
+      <button class="btn ghost small" id="show-all-guides" type="button">Browse all tutorials ↓</button>
+    </div>
+    <div class="setup-selectors">
+      <div class="browser-override">
+        <label for="browser-override">Browser / browser family</label>
+        <select id="browser-override" aria-label="Choose your browser">
+          <option value="auto">Use automatic detection</option>
+          <optgroup label="Gecko browsers">
+            <option value="Firefox">Firefox</option>
+            <option value="GeckoBundled">Gecko browser with uBO preinstalled (LibreWolf or confirmed equivalent)</option>
+            <option value="GeckoOther">Other Gecko browser (Floorp, Zen, Waterfox, Mullvad, etc.)</option>
+            <option value="TorBrowser">Tor Browser (do not add extra extensions)</option>
+          </optgroup>
+          <optgroup label="Chromium browsers">
+            <option value="Brave">Brave desktop</option>
+            <option value="Helium">Helium (uBO fork included)</option>
+            <option value="ChromiumBundled">Other Chromium browser with uBO preinstalled</option>
+            <option value="Opera">Opera / Opera GX desktop</option>
+            <option value="ChromiumMV2">Other Chromium browser confirmed to support MV2</option>
+            <option value="ChromeNoMV2">Chrome / Chromium with MV2 disabled</option>
+            <option value="EdgeNoMV2">Microsoft Edge (current consumer version)</option>
+            <option value="VivaldiNoMV2">Vivaldi / Chromium browser without MV2</option>
+            <option value="ChromiumUnknown">Other Chromium browser (MV2 status unknown)</option>
+          </optgroup>
+          <optgroup label="Android browsers">
+            <option value="AndroidQuetta">Quetta for Android (supports uBO extensions)</option>
+            <option value="AndroidEdge">Microsoft Edge for Android (Edge Add-ons)</option>
+            <option value="AndroidFirefox">Firefox for Android</option>
+            <option value="AndroidWaterfox">Waterfox for Android</option>
+            <option value="AndroidVivaldi">Vivaldi for Android (extension store; MV2 varies)</option>
+            <option value="AndroidBrave">Brave for Android</option>
+            <option value="AndroidChromiumBundled">Other Android Chromium browser with uBO preinstalled</option>
+            <option value="AndroidOpera">Opera for Android</option>
+            <option value="AndroidExtensions">Other Android browser explicitly confirmed to support MV2</option>
+            <option value="AndroidStoreUnknown">Android browser with extension-store support, MV2 unconfirmed</option>
+            <option value="AndroidNoExtensions">Android browser without compatible extensions</option>
+          </optgroup>
+          <optgroup label="Apple and other">
+            <option value="Safari">Safari</option>
+            <option value="IOSOther">Other iPhone / iPad browser</option>
+            <option value="WebKitOther">Other WebKit browser</option>
+            <option value="Unsupported">Browser / device without extension support</option>
+          </optgroup>
+        </select>
+        <button class="btn ghost small" id="helium-quick-pick" type="button" hidden>Using Helium? Select Helium</button>
+        <p class="mini-note" id="helium-detect-note" hidden>Helium intentionally reports Chrome-style web identity on some builds, so automatic detection may call it Chrome. Select Helium manually for the correct bundled-uBO tutorial.</p>
+      </div>
+      <div class="browser-override">
+        <label for="device-override">Device / operating system</label>
+        <select id="device-override" aria-label="Choose your device">
+          <option value="auto">Detect automatically</option>
+          <optgroup label="Desktop and laptop">
+            <option value="windows">Windows desktop / laptop</option>
+            <option value="windows-tablet">Windows tablet / 2-in-1</option>
+            <option value="mac">macOS desktop / laptop</option>
+            <option value="linux">Linux desktop / laptop</option>
+            <option value="bsd">BSD desktop / laptop</option>
+            <option value="chromeos">ChromeOS Chromebook / laptop</option>
+            <option value="chromeos-tablet">ChromeOS tablet</option>
+          </optgroup>
+          <optgroup label="Phone and tablet">
+            <option value="android-phone">Android phone</option>
+            <option value="android-tablet">Android tablet</option>
+            <option value="iphone">iPhone</option>
+            <option value="ipad">iPad</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option value="tv-console">Smart TV / game console / e-reader</option>
+            <option value="unknown-device">Other or unknown device</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div id="prebuilt-note" class="prebuilt-note" hidden></div>
+    <div class="recommend-grid" id="recommend-grid" aria-live="polite">
+      <article class="guide-card"><span class="guide-kicker">Recommended route 1</span><h3>Checking your browser…</h3><p class="summary">Preparing the best installation route.</p></article>
+      <article class="guide-card"><span class="guide-kicker">Recommended route 2</span><h3>Finding another option…</h3><p class="summary">Preparing a compatible alternative.</p></article>
+    </div>
+    <details class="panel extra-panel" id="extra-for-setup" hidden>
+      <summary>More tutorials for this setup</summary>
+      <div class="details-content" id="extra-for-setup-content"></div>
+    </details>
+    <p class="kb-note">Browser detection runs locally. Helium and other Chromium forks may deliberately report Chrome-style branding. A website cannot reliably distinguish those browsers from Chrome; use the browser selector when needed.</p>
+  </section>
+
+  <section class="section" id="versions">
+    <div class="section-heading"><div><h2 class="section-title">uBlock Origin vs uBlock Origin Lite</h2><p class="section-intro">They share an author and purpose, but they are not interchangeable editions of the same extension.</p></div></div>
+    <div class="product-compare">
+      <article class="compare-item">
+        <h3><span class="tag full">Original · MV2</span> uBlock Origin (uBO)</h3>
+        <p>The original wide-spectrum content blocker by Raymond Hill. The project recommends Gecko-based browsers such as Firefox for the fullest experience.</p>
+        <ul>
+          <li><strong>Dynamic filtering:</strong> advanced per-site and global rules, including control over scripts and frames.</li>
+          <li><strong>Fine-grained controls:</strong> the dynamic filtering matrix, logger, element picker, and advanced per-site controls.</li>
+          <li><strong>Filter capabilities:</strong> uses uBO's broader filtering engine and supports advanced filter syntax and scriptlets.</li>
+          <li><strong>Power-user features:</strong> more ways to inspect, adjust, and troubleshoot what a page is loading.</li>
+          <li><strong>Compatibility:</strong> requires a browser that still supports Manifest V2 (or a compatible Gecko extension environment).</li>
+        </ul>
+        <p class="mini-note">Best choice when the browser supports it. The signed CRX and Chromium ZIP are only for Chromium browsers whose current build still runs MV2.</p>
+      </article>
+      <article class="compare-item">
+        <h3><span class="tag lite">Lite · MV3</span> uBlock Origin Lite (uBOL)</h3>
+        <p>A separate, streamlined Manifest V3 content blocker. It is designed to work within the browser's declarative extension APIs and is the official uBlock option for Safari.</p>
+        <ul>
+          <li><strong>No original dynamic-filtering matrix:</strong> it does not reproduce uBO's full dynamic filtering and per-site rule system.</li>
+          <li><strong>More constrained rules:</strong> MV3 declarative request rules cannot express every filter operation available to original uBO.</li>
+          <li><strong>Cosmetic filtering modes:</strong> Basic / Optimal / Complete modes trade permission scope and filtering depth. Basic mode applies network filtering; broader cosmetic and scriptlet behavior depends on mode and site permissions.</li>
+          <li><strong>Custom filters are supported, with limits:</strong> current uBOL can create custom filters and subscribe to external lists, but it compiles them into declarative rules and a constrained scriptlet library rather than reproducing all original uBO behavior.</li>
+          <li><strong>Different advanced tools:</strong> the original's dynamic filtering matrix, request-handling workflow, and complete power-user controls are not replicated one-for-one.</li>
+          <li><strong>Some site-specific results differ:</strong> anti-adblock handling, site-breakage workarounds, and advanced filter-list behavior may be less capable.</li>
+          <li><strong>Strengths:</strong> efficient declarative filtering, no permanent extension process needed for ongoing filtering, and support on browsers/platforms where MV2 cannot run.</li>
+        </ul>
+        <p class="mini-note">Lite is still a real content blocker—not a fake or merely basic ad filter. The difference is in the filtering APIs and advanced control, not whether it blocks anything.</p>
+      </article>
+    </div>
+    <details class="panel">
+      <summary>What does this mean in everyday use?</summary>
+      <div class="details-content">
+        <p>For many ordinary pages, the default filter lists may produce similar results. Differences are more likely to matter when you use the original dynamic-filtering matrix, want detailed per-site control over scripts and frames, depend on filter syntax that cannot be represented declaratively, or need a site-specific workaround. Lite does support custom filters and external filter-list subscriptions, but those are compiled into its more constrained MV3 rule system. The exact difference depends on the websites you visit, your chosen filter lists, the uBOL filtering mode, and browser permissions.</p>
+        <p>uBOL's <strong>Complete</strong> mode can enable more filtering behavior, but it still does not turn uBOL into original uBO or add MV2 APIs to the browser.</p>
+        <p><a href="https://github.com/uBlockOrigin/uBOL-home/wiki/Frequently-asked-questions-%28FAQ%29" target="_blank" rel="noopener noreferrer">Read Raymond Hill's official uBOL FAQ ↗</a> · <a href="https://github.com/gorhill/uBlock/wiki" target="_blank" rel="noopener noreferrer">Original uBO wiki ↗</a></p>
+      </div>
+    </details>
+  </section>
+
+
+  <section class="section" id="route-rankings">
+    <div class="section-heading"><div><h2 class="section-title">Installation methods ranked</h2><p class="section-intro">The recommendation engine uses this ordered priority list. A higher-ranked route is preferred only when it is genuinely supported by that browser.</p></div></div>
+    <div class="product-compare">
+      <article class="compare-item">
+        <h3>#1 · Firefox Add-ons</h3><p>Best standard route for Gecko browsers. Official signing, browser-managed installation, and updates. Android Firefox uses this same store route.</p>
+        <h3>#1A · Signed Firefox XPI</h3><p>Official package alternative for Firefox-compatible desktop Gecko browsers. Slightly more manual than AMO.</p>
+        <h3>#2 · Brave-hosted uBO catalog</h3><p>Brave desktop only. Its own hosted catalog keeps selected MV2 extensions available outside the Chrome Web Store.</p>
+        <h3>#2A · Quetta's Android extension store <span class="tag">Additional route</span></h3><p>Quetta for Android supports Chrome Web Store and Edge Add-ons extensions; its vendor documents classic uBO support in compatible builds.</p>
+        <h3>#2B · Edge Add-ons on Android <span class="tag">Conditional / unofficial mobile support</span></h3><p>Some Edge Android builds expose the original uBO listing, but the uBO maintainer has said full uBO is not officially supported on mobile Edge; use only with that limitation understood. uBO Lite is the officially supported Edge mobile route.</p>
+        <h3>#2C · Opera Add-ons <span class="tag">Additional route</span></h3><p>An official uBO store route specifically for Opera desktop, included because upstream release notes list it.</p>
+      </article>
+      <article class="compare-item">
+        <h3>#3 · Signed Chromium CRX</h3><p>Official signed package for Chromium browsers that still support MV2. Some browsers restrict installing an external CRX. Brave Android has an experimental, feature-flagged CRX route on builds that expose extension management.</p>
+        <h3>#4 · Chromium ZIP</h3><p>Official unpacked package for MV2-compatible Chromium browsers that support Developer mode / Load unpacked. Updates are manual.</p>
+        <h3>#5 · uBlock Origin Lite browser store</h3><p>MV3 route for compatible Chromium and Firefox browsers when original uBO cannot run or the user chooses Lite.</p>
+        <h3>#6 · uBlock Origin Lite App Store</h3><p>Safari-only route on macOS, iPhone, and iPad.</p>
+        <h3>#7 · No supported direct route</h3><p>Browsers and devices without a compatible extension system. The guide may suggest switching to a supported browser.</p>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="all-tutorials">
+    <div class="section-heading"><div><h2 class="section-title">Every device and browser setup</h2><p class="section-intro">Expand the exact browser and device tutorial. Instructions are separated because desktop, mobile, and tablet browser capabilities are not the same.</p></div></div>
+    <details class="panel">
+      <summary>Show all device and browser tutorials</summary>
+      <div class="details-content tutorial-groups">
+        <details class="tutorial-group">
+          <summary>Desktop and laptop · Windows, macOS, Linux and BSD</summary>
+          <div class="tutorial-body">
+            <p>The operating system usually does not decide which extension format works; the <strong>browser and its current extension APIs</strong> do. These browser-specific routes apply to supported desktop releases on Windows, macOS, Linux, and BSD unless a vendor limits a feature to one OS.</p>
+            <details class="tutorial-group"><summary>Windows tablet / touchscreen PC / 2-in-1</summary><div class="tutorial-body">
+              <p>A Windows tablet uses the same desktop browser extension system as a Windows laptop. Touchscreen hardware does not change whether a browser supports Manifest V2 or a particular extension store.</p>
+              <ol><li>Identify the browser installed on the Windows tablet.</li><li>Firefox or a compatible Gecko browser: use Mozilla Add-ons (rank #1).</li><li>Brave desktop: use Brave's uBO catalog (rank #2).</li><li>Confirmed MV2 Chromium: use signed CRX (rank #3), then ZIP (rank #4) only if Load unpacked is available.</li><li>Chrome or another MV2-disabled browser: use uBlock Origin Lite (rank #5).</li></ol>
+              <p class="mini-note">The Windows tablet/2-in-1 selector changes the device label, not the browser's extension compatibility.</p>
+            </div></details>
+            <details class="tutorial-group"><summary>Firefox desktop (Windows / macOS / Linux / BSD) — Rank #1</summary><div class="tutorial-body">
+              <p><strong>Best route: Mozilla Add-ons.</strong> This installs the original uBlock Origin through Firefox's normal signed add-on flow.</p>
+              <ol><li>Open Firefox and visit the official uBlock Origin listing.</li><li>Click <strong>Add to Firefox</strong>.</li><li>Read the permissions prompt and choose <strong>Add</strong>.</li><li>Open the Extensions button to confirm that uBlock Origin is enabled. Pin it to the toolbar if desired.</li><li>Open the uBO dashboard from its popup if you want to inspect filter lists or advanced settings.</li></ol>
+              <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Install original uBO from Firefox Add-ons ↗</a>
+              <p><strong>Alternative package:</strong> a signed Firefox XPI is available from the official release assets. Download the `*.firefox.signed.xpi` asset, then open it in desktop Firefox and approve the browser's install prompt. If the browser refuses it, use Mozilla Add-ons instead.</p>
+              <a class="btn secondary small" data-release-asset="firefoxXpi" href="https://github.com/gorhill/uBlock/releases/latest">Download signed Firefox XPI ↗</a>
+            </div></details>
+            <details class="tutorial-group"><summary>LibreWolf and Gecko browsers with uBO preinstalled — Rank #1</summary><div class="tutorial-body">
+              <p><strong>LibreWolf includes uBlock Origin by default.</strong> Some other Firefox-based browsers or custom distributions may also bundle it, but do not assume this without checking the vendor's documentation.</p>
+              <ol><li>Open the browser's Add-ons / Extensions manager.</li><li>Find uBlock Origin and make sure it is enabled.</li><li>Open its dashboard and check the displayed version if you want to compare it with the latest upstream release.</li><li>If the bundled version is old or missing, install the official listing from Mozilla Add-ons.</li><li>For a manual alternative on desktop, use the signed Firefox XPI from the upstream release.</li></ol>
+              <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Firefox Add-ons ↗</a>
+              <a class="btn secondary small" data-release-asset="firefoxXpi" href="https://github.com/gorhill/uBlock/releases/latest">Signed Firefox XPI ↗</a>
+              <p class="mini-note">LibreWolf customizes some default uBO filter-list settings. Reinstalling the upstream version may change the browser's defaults. <a href="https://librewolf.net/docs/features/" target="_blank" rel="noopener noreferrer">LibreWolf's feature documentation ↗</a></p>
+            </div></details>
+            <details class="tutorial-group"><summary>Tor Browser desktop — Rank #7 (no-install recommendation)</summary><div class="tutorial-body">
+              <p><strong>The Tor Project strongly discourages installing additional extensions.</strong> Extra add-ons can alter Tor Browser's fingerprint, weaken privacy, increase attack surface, or interfere with its carefully tested defaults.</p>
+              <ol><li>Keep Tor Browser's tested default add-ons, including NoScript.</li><li>Use Tor Browser's built-in Security Level settings for the protection level you need.</li><li>Do not install uBO or uBOL unless you understand the privacy and fingerprinting trade-offs and accept that the Tor Project does not support this configuration.</li></ol>
+              <a class="btn small" href="https://support.torproject.org/tor-browser/features/plugins/" target="_blank" rel="noopener noreferrer">Tor Project's official add-on guidance ↗</a>
+            </div></details>
+            <details class="tutorial-group"><summary>Other Gecko browsers (Floorp, Zen, Waterfox and compatible Firefox forks) — Rank #1</summary><div class="tutorial-body">
+              <p>These are Firefox-family browsers. If the particular build supports Mozilla-compatible extensions, the original uBO can usually be installed from AMO. Store compatibility can vary by fork and release. Waterfox desktop's built-in content blocker is a separate browser feature that uses filter sources; it is not the same thing as the uBlock Origin extension.</p>
+              <ol><li>Open the browser's own Add-ons manager.</li><li>Visit the official Mozilla Add-ons listing for uBlock Origin.</li><li>Choose the browser's install control, if offered.</li><li>Confirm the permission prompt, then check the extension is enabled.</li><li>If AMO is unavailable but the browser supports signed Firefox XPIs, download the XPI package from the official uBO release and open it in the browser.</li></ol>
+              <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Firefox Add-ons ↗</a>
+              <a class="btn secondary small" data-release-asset="firefoxXpi" href="https://github.com/gorhill/uBlock/releases/latest">Signed Firefox XPI ↗</a>
+              <p><a href="https://www.waterfox.com/support/addons-help/" target="_blank" rel="noopener noreferrer">Waterfox desktop extension instructions ↗</a> · <a href="https://docs.zen-browser.app/user-manual/extensions" target="_blank" rel="noopener noreferrer">Zen extension instructions ↗</a></p>
+              <p class="mini-note">A Gecko engine alone does not guarantee AMO or XPI compatibility. Use this tutorial only when that browser supports Firefox WebExtensions and signed add-ons.</p>
+            </div></details>
+            <details class="tutorial-group"><summary>Brave desktop — Rank #2, then #3 and #4</summary><div class="tutorial-body">
+              <p><strong>Recommended first: Brave's own uBlock Origin catalog.</strong> Brave maintains a separate hosted route for selected Manifest V2 extensions, including uBO.</p>
+              <ol><li>Copy or select the internal address <code>brave://settings/extensions/v2</code>.</li><li>Paste it into Brave's address bar and press Enter. A normal website cannot navigate directly to this internal page.</li><li>Find uBlock Origin in Brave's catalog and use the install / enable control.</li><li>Confirm that uBlock Origin appears in <code>brave://extensions</code>.</li></ol>
+              <a class="btn small" href="https://brave.com/blog/brave-shields-manifest-v3/" target="_blank" rel="noopener noreferrer">Brave's official MV2 explanation ↗</a>
+              <p><strong>Alternative #3: signed Chromium CRX.</strong> Use the latest official signed CRX only if Brave's own catalog route is unavailable or you specifically need the upstream package. Install it only if the current Brave build allows it.</p>
+              <a class="btn secondary small" data-release-asset="chromiumCrx" href="https://github.com/gorhill/uBlock/releases/latest">Download signed Chromium CRX ↗</a>
+              <details><summary>Alternative #4: Chromium ZIP package</summary><ol><li>Download the official `*.chromium.zip` asset from the release.</li><li>Extract the archive. Keep the extracted `ublock` folder in a permanent location; do not delete or move it after loading.</li><li>Open <code>brave://extensions</code>.</li><li>Enable <strong>Developer mode</strong>.</li><li>Choose <strong>Load unpacked</strong> and select the extracted `ublock` folder itself, not the ZIP file and not its parent folder.</li><li>Confirm the extension appears and is enabled.</li></ol><a class="btn secondary small" data-release-asset="chromiumZip" href="https://github.com/gorhill/uBlock/releases/latest">Download Chromium ZIP ↗</a><p class="mini-note">ZIP installations do not update automatically from the store. Download the next ZIP and replace the contents of the same folder when updating.</p></details>
+              <details><summary>Extra #5: uBlock Origin Lite for Brave</summary><p>Choose this only if you want the separate MV3 edition. It is not the original full uBO.</p><a class="btn small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a></details>
+            </div></details>
+            <details class="tutorial-group"><summary>Helium desktop — uBO fork preinstalled; ranks #3 and #4 for upstream build</summary><div class="tutorial-body">
+              <p><strong>Helium includes a Helium-specific fork of uBlock Origin.</strong> The fork has its own defaults, filters, and CNAME uncloaking. It is maintained separately from upstream uBO, so its bundled code and version can differ from the newest upstream release. Check the exact included version rather than assuming a fixed number of versions behind.</p>
+              <ol><li>Open Helium's extension manager and confirm the bundled uBlock Origin component is enabled.</li><li>If the bundled build meets your needs, keep using it; you do not need to add another copy.</li><li>If you specifically want the newest upstream build, first understand that the upstream extension may appear as a separate extension from Helium's fork.</li><li>Try the official signed Chromium CRX. Open <code>chrome://extensions</code> or Helium's equivalent extension manager and follow its supported CRX installation flow.</li><li>If CRX installation is blocked but the browser still supports MV2 and unpacked extensions, use the ZIP steps below.</li></ol>
+              <a class="btn small" data-release-asset="chromiumCrx" href="https://github.com/gorhill/uBlock/releases/latest">Download signed Chromium CRX ↗</a>
+              <details><summary>Alternative #4: Download Chromium ZIP and load unpacked</summary><ol><li>Download and extract the official Chromium ZIP.</li><li>Keep the extracted `ublock` folder in a stable location.</li><li>Open Helium's extension manager (usually <code>chrome://extensions</code> or the browser's Extensions page).</li><li>Enable Developer mode if that control exists.</li><li>Choose <strong>Load unpacked</strong> and select the extracted `ublock` folder.</li><li>If Helium's build does not expose Load unpacked or does not run MV2 in the current release, this method will not work; do not try to bypass browser protections.</li></ol><a class="btn secondary small" data-release-asset="chromiumZip" href="https://github.com/gorhill/uBlock/releases/latest">Download Chromium ZIP ↗</a></details>
+              <details><summary>Extra #5: uBlock Origin Lite</summary><p>Use Lite only if you want a separate Manifest V3 extension. It does not replace Helium's fork one-for-one.</p><a class="btn small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a></details>
+              <p><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener noreferrer">Helium source and component documentation ↗</a></p>
+            </div></details>
+            <details class="tutorial-group"><summary>Other Chromium browser with uBO preinstalled — ranks #3 and #4</summary><div class="tutorial-body">
+              <p>Use this only when the browser's vendor confirms that original uBO is bundled. The included build may be vendor-maintained and may not track upstream release timing.</p>
+              <ol><li>Open the browser's Extensions page and verify the bundled uBO is present and enabled.</li><li>Check its version from the extension's Details page or uBO dashboard.</li><li>If you want the newest upstream version, try the signed Chromium CRX, provided the browser still supports MV2 and external CRX installs.</li><li>If CRX installation is blocked, use the Chromium ZIP and Load unpacked only if the browser supports MV2 and unpacked extensions.</li></ol>
+              <a class="btn small" data-release-asset="chromiumCrx" href="https://github.com/gorhill/uBlock/releases/latest">Download signed Chromium CRX ↗</a>
+              <a class="btn secondary small" data-release-asset="chromiumZip" href="https://github.com/gorhill/uBlock/releases/latest">Download Chromium ZIP ↗</a>
+              <p class="mini-note">If a browser already bundles a fork, installing upstream uBO can create a second blocker. Check extension names and IDs before deciding which copy to keep enabled.</p>
+            </div></details>
+            <details class="tutorial-group"><summary>Other Chromium browser confirmed to support MV2 — ranks #3 and #4</summary><div class="tutorial-body">
+              <p>Use this route only when the vendor confirms that the <strong>exact browser version you have installed</strong> still runs Manifest V2 extensions. A Chromium codebase alone is not proof of MV2 support.</p>
+              <ol><li>Try the signed Chromium CRX first.</li><li>If the browser rejects external CRX installation, download the official Chromium ZIP.</li><li>Extract the ZIP to a permanent folder.</li><li>Open the browser's Extensions page and enable Developer mode.</li><li>Select Load unpacked and choose the extracted `ublock` folder.</li><li>After installing, check that the extension is enabled and update filter lists from uBO's dashboard.</li></ol>
+              <a class="btn small" data-release-asset="chromiumCrx" href="https://github.com/gorhill/uBlock/releases/latest">Download signed Chromium CRX ↗</a>
+              <a class="btn secondary small" data-release-asset="chromiumZip" href="https://github.com/gorhill/uBlock/releases/latest">Download Chromium ZIP ↗</a>
+              <p class="mini-note">If the browser has removed MV2, neither method restores it. Never disable security protections or install modified extension packages to force compatibility.</p>
+            </div></details>
+            <details class="tutorial-group"><summary>Chrome, current consumer Edge, Vivaldi and Chromium builds without MV2 — rank #5</summary><div class="tutorial-body">
+              <p>These browser setups should not be given the old MV2 CRX/ZIP tutorial as a working recommendation. If current MV2 support is absent, install uBlock Origin Lite (MV3) from that browser's official extension store instead.</p>
+              <ol><li>Open the correct official Lite listing for your browser.</li><li>Choose Add to Chrome, Get, or the store's equivalent label.</li><li>Read the extension permissions and confirm.</li><li>Open the Lite popup and options page. Choose a filtering mode and grant the site permissions it requests if you want its corresponding filtering features.</li><li>Return to the extension manager to confirm that Lite is enabled.</li></ol>
+              <a class="btn small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">uBOL for Chromium ↗</a>
+              <a class="btn secondary small" href="https://microsoftedge.microsoft.com/addons/detail/ublock-origin-lite/cimighlppcgcoapaliogpjjdehbnofhn" target="_blank" rel="noopener noreferrer">uBOL for Edge ↗</a>
+              <p class="mini-note">Lite is less capable than the original in advanced filtering, custom dynamic rules, and some site-specific workarounds. See the comparison above.</p>
+            </div></details>
+            <details class="tutorial-group"><summary>Opera / Opera GX desktop — official store route, then CRX / ZIP if MV2 is supported</summary><div class="tutorial-body">
+              <p>The upstream uBO release notes list Opera Add-ons as an official installation route. This is simpler than sideloading packages.</p>
+              <ol><li>Open the official uBlock Origin listing in Opera Add-ons.</li><li>Choose <strong>Add to Opera</strong> and review the permissions prompt.</li><li>Confirm that the extension appears in Opera's extension manager.</li><li>If the store route is unavailable, only try the signed CRX or ZIP when your exact Opera version still supports MV2.</li></ol>
+              <a class="btn small" href="https://addons.opera.com/en/extensions/details/ublock/" target="_blank" rel="noopener noreferrer">Install from Opera Add-ons ↗</a>
+              <a class="btn secondary small" data-release-asset="chromiumCrx" href="https://github.com/gorhill/uBlock/releases/latest">Signed Chromium CRX ↗</a>
+              <details><summary>Alternative #4: Chromium ZIP</summary><ol><li>Download and extract the official ZIP.</li><li>Open <code>opera://extensions</code>.</li><li>Enable Developer mode.</li><li>Choose Load unpacked and select the extracted `ublock` folder.</li><li>Keep the folder in place so Opera can load it on future launches.</li></ol><a class="btn secondary small" data-release-asset="chromiumZip" href="https://github.com/gorhill/uBlock/releases/latest">Download Chromium ZIP ↗</a></details>
+              <details><summary>Extra #5: uBlock Origin Lite</summary><a class="btn small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">uBlock Origin Lite ↗</a></details>
+            </div></details>
+            <details class="tutorial-group"><summary>Safari on macOS — rank #6</summary><div class="tutorial-body">
+              <p>Safari uses the App Store version of uBlock Origin Lite. The developer's App Store support notes require Safari 18.6 or later. The Chromium CRX, Chromium ZIP, and Firefox XPI are not Safari packages.</p>
+              <ol><li>Open the App Store listing for uBlock Origin Lite.</li><li>Install the app/extension.</li><li>Open Safari → Settings → Extensions.</li><li>Enable uBlock Origin Lite.</li><li>Review any website access prompts and grant the permissions you want it to have.</li><li>If filtering appears inactive, check the site's extension permissions and the Safari content-blocker setting where available.</li></ol>
+              <a class="btn small" href="https://apps.apple.com/us/app/ublock-origin-lite/id6745342698" target="_blank" rel="noopener noreferrer">uBlock Origin Lite on the Mac App Store ↗</a>
+              <a class="btn secondary small" href="https://support.apple.com/guide/safari/change-extensions-settings-sfri32153/mac" target="_blank" rel="noopener noreferrer">Apple's Safari extension settings guide ↗</a>
+            </div></details>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Android phone and Android tablet</summary>
+          <div class="tutorial-body">
+            <p>Android browser extensions are app-specific. The fact that a browser is Chromium-based does not mean it has Chrome desktop's extension manager or supports CRX/ZIP installation.</p>
+            <details class="tutorial-group"><summary>Firefox for Android phone or tablet — rank #1</summary><div class="tutorial-body">
+              <p>Firefox for Android supports the original uBlock Origin add-on through Mozilla Add-ons.</p>
+              <ol><li>Install or open Firefox for Android.</li><li>In Firefox, open the official uBlock Origin AMO listing or use the menu → Extensions.</li><li>Tap <strong>Add to Firefox</strong> (or the plus / install control shown).</li><li>Review the requested permissions and confirm.</li><li>Open the Extensions menu to verify uBO is enabled.</li></ol>
+              <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Install original uBO from AMO ↗</a>
+              <a class="btn secondary small" href="https://support.mozilla.org/en-US/kb/find-and-install-add-ons-firefox-android" target="_blank" rel="noopener noreferrer">Mozilla's Android add-on tutorial ↗</a>
+              <details><summary>Extra #5: uBlock Origin Lite for Firefox Android</summary><p>Lite is a separate MV3 edition and is optional; the original uBO is available in Firefox for Android.</p><a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin-lite/" target="_blank" rel="noopener noreferrer">Get uBOL for Firefox ↗</a></details>
+            </div></details>
+            <details class="tutorial-group"><summary>Quetta for Android phone or tablet — Rank #2A</summary><div class="tutorial-body">
+              <p><strong>Quetta's Android browser supports extensions from Chrome Web Store and Edge Add-ons.</strong> Quetta's own 2026 support material says classic uBlock Origin can run in Quetta. Quetta also includes its own built-in ad/tracker blocker; this built-in feature is not the uBlock Origin extension.</p>
+              <ol><li>Update Quetta to the latest available version.</li><li>Open the browser menu and enter the Extensions area.</li><li>Choose the Edge Add-ons store. If the official uBO listing is available in the Chrome Web Store in your version, you can use that route instead.</li><li>Open the listing for <strong>uBlock Origin by Raymond Hill (gorhill)</strong>. Check the publisher name carefully; do not install look-alike extensions.</li><li>Choose Get / Add and confirm the browser permission prompt.</li><li>Open Quetta's extension manager and verify uBO is enabled.</li><li>Visit a normal webpage and open the uBO popup. Some desktop-oriented controls may be less comfortable on a phone or tablet.</li></ol>
+              <a class="btn small" href="https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak" target="_blank" rel="noopener noreferrer">Original uBO on Edge Add-ons ↗</a>
+              <a class="btn secondary small" href="https://www.quetta.net/blog/how-to-use-browser-extensions-on-android-phone" target="_blank" rel="noopener noreferrer">Quetta's Android extension tutorial ↗</a>
+              <p class="mini-note">If the listing is not available or Quetta reports the extension is incompatible, do not use desktop ZIP instructions blindly. Use Firefox for Android for the more straightforward full-uBO route.</p>
+            </div></details>
+            <details class="tutorial-group"><summary>Vivaldi for Android phone or tablet — MV2 compatibility must be checked</summary><div class="tutorial-body">
+              <p>Vivaldi for Android supports browser extensions from the Chrome Web Store, but mobile extension support does not automatically prove that the installed build runs every MV2 extension. Use uBO Lite unless Vivaldi documents MV2 compatibility for your exact version.</p>
+              <ol><li>Open Vivaldi's menu and keep Desktop Site enabled if its extension instructions require it.</li><li>Open the Chrome Web Store and search for uBlock Origin Lite.</li><li>Choose Add to Vivaldi and confirm the permission prompt.</li><li>Open Vivaldi's Extensions area and confirm Lite is enabled.</li><li>Only attempt original uBO if Vivaldi's documentation for the installed version confirms MV2 and the required package loader.</li></ol>
+              <a class="btn small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a>
+              <a class="btn secondary small" href="https://help.vivaldi.com/android/android-tools/extensions-on-android/" target="_blank" rel="noopener noreferrer">Vivaldi's Android extension instructions ↗</a>
+            </div></details>
+            <details class="tutorial-group"><summary>Brave for Android phone or tablet — experimental signed CRX route</summary><div class="tutorial-body">
+              <p>Do not use the desktop Brave catalog steps here. The desktop <code>brave://settings/extensions/v2</code> page is not exposed through Android's normal Discover Extensions flow. Some newer Brave Android builds have been adding general extension support behind a feature flag, and manual CRX installation may be available; this is experimental and version-dependent.</p>
+              <ol><li>Update Brave for Android from its official app source.</li><li>Open <code>brave://flags/#brave-android-extensions</code>. If the flag is present, enable it and relaunch Brave. If it is absent, stop; your build does not expose this route.</li><li>Open Settings → Extensions and confirm that extension management is available.</li><li>Download the official signed Chromium CRX from the latest uBlock Origin release.</li><li>Use a local CRX install action only if Brave's extension manager explicitly provides one. Do not bypass browser security checks or try to force an unsupported install.</li><li>Verify the extension appears in the manager and works on a normal page.</li></ol>
+              <a class="btn small" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Official signed Chromium releases ↗</a>
+              <a class="btn secondary small" href="https://github.com/brave/brave-browser/issues/62519" target="_blank" rel="noopener noreferrer">Brave Android extension status ↗</a>
+              <p class="mini-note">If the extension manager or CRX flow is missing, use Firefox for Android for the original uBO. Do not assume that Brave's desktop <code>brave://settings/extensions/v2</code> catalog is available on Android.</p>
+              <p><strong>Conditional ZIP alternative:</strong> use the official Chromium ZIP only if your exact Brave build exposes both Developer mode and Load unpacked. Otherwise, do not use the ZIP on this device.</p>
+            </div></details>
+            <details class="tutorial-group"><summary>Opera for Android — no verified uBO extension store</summary><div class="tutorial-body">
+              <p>Opera's desktop Add-ons store is not an extension installer for Opera's Android app. Do not download a desktop CRX or ZIP and assume Opera Android can load it.</p>
+              <ol><li>Check Opera's Android menu for an official extension store supported by the current app.</li><li>If no official extension installation option is available, there is no verified direct uBO/uBOL route inside Opera Android.</li><li>Use Firefox for Android or Quetta if you need an extension-capable mobile browser.</li></ol>
+              <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Original uBO in Firefox Android ↗</a>
+              <a class="btn secondary small" href="https://www.quetta.net/" target="_blank" rel="noopener noreferrer">Quetta Android browser ↗</a>
+            </div></details>
+            <details class="tutorial-group"><summary>Microsoft Edge for Android — conditional Edge Add-ons listing</summary><div class="tutorial-body"><p>Some Edge for Android builds expose the original uBO listing in Microsoft Edge Add-ons. However, the uBO maintainer has stated that full uBO is <strong>not officially supported on mobile Edge</strong>; the listing is provided by Microsoft's add-ons team. Treat this as a conditional, unsupported mobile route—not the same as the officially supported desktop / Firefox versions.</p><ol><li>Update Edge for Android from its official app store.</li><li>Open Edge's menu and check whether <strong>Extensions</strong> is available in your build.</li><li>Open the original uBlock Origin listing in Microsoft Edge Add-ons.</li><li>If Edge shows a Get / Add action, you can try it and confirm the browser's prompt.</li><li>Open Edge → Extensions and check that uBO appears and is enabled.</li><li>If the listing is missing or has mobile-specific issues, use uBlock Origin Lite (the officially supported Edge mobile option) or Firefox for Android for the original full uBO.</li></ol><a class="btn small" href="https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak" target="_blank" rel="noopener noreferrer">Original uBO for Edge Android ↗</a><a class="btn secondary small" href="https://microsoftedge.microsoft.com/addons/detail/ublock-origin-lite/cimighlppcgcoapaliogpjjdehbnofhn" target="_blank" rel="noopener noreferrer">Officially supported uBO Lite for Edge ↗</a></div></details>
+            <details class="tutorial-group"><summary>Waterfox for Android — Mozilla Add-ons route, Rank #1</summary><div class="tutorial-body"><p>Waterfox for Android officially supports installing compatible add-ons from Mozilla Add-ons. The original uBlock Origin is listed for Firefox-family Android browsers.</p><ol><li>Open Waterfox for Android.</li><li>Visit the official uBlock Origin listing on Mozilla Add-ons.</li><li>Tap <strong>Add to Waterfox</strong> (the label may say Add to Firefox on some compatible listings).</li><li>Review the permissions prompt and confirm.</li><li>Open Waterfox's Add-ons manager and verify uBlock Origin is enabled.</li></ol><a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Original uBO on Mozilla Add-ons ↗</a><a class="btn secondary small" href="https://www.waterfox.com/support/android/add-ons-waterfox-android/" target="_blank" rel="noopener noreferrer">Waterfox's Android add-on instructions ↗</a></div></details>
+            <details class="tutorial-group"><summary>Android Chromium browser with confirmed extension + MV2 support — ranks #3 and #4</summary><div class="tutorial-body">
+              <p>For browsers such as some extension-capable Android forks, support differs by app and version. Only use this tutorial after the browser vendor documents MV2 support and external CRX installation.</p>
+              <ol><li>Open the browser's official extension manager.</li><li>Try the signed Chromium CRX if that manager accepts CRX packages.</li><li>If not, use the Chromium ZIP only if the browser offers an unpacked-extension loader.</li><li>Extract the ZIP to a persistent folder and load the extracted `ublock` folder, not the ZIP.</li><li>Confirm uBO is enabled. Keep the browser and extension updated.</li></ol>
+              <a class="btn small" data-release-asset="chromiumCrx" href="https://github.com/gorhill/uBlock/releases/latest">Signed Chromium CRX ↗</a>
+              <a class="btn secondary small" data-release-asset="chromiumZip" href="https://github.com/gorhill/uBlock/releases/latest">Chromium ZIP ↗</a>
+              <p class="mini-note">If you cannot find the extension manager, CRX installer, or Load unpacked option, this browser may not support this route. Do not use unofficial packages.</p>
+            </div></details>
+            <details class="tutorial-group"><summary>Chrome, Brave, Edge, Opera, Samsung Internet and other Android browsers without a verified extension route — rank #7 in that app</summary><div class="tutorial-body">
+              <p>Many popular Android browser apps do not expose a desktop-style extension store or a verified MV2 installation flow. This includes standard Chrome for Android. A desktop CRX or ZIP is not automatically installable in a mobile app.</p>
+              <ol><li>Check whether the browser itself has an official extension store / extension manager.</li><li>If it does not, there is no verified direct installation route for original uBO or uBOL inside that browser.</li><li>For the original uBO, install Firefox for Android and use the AMO tutorial above.</li><li>For another app-specific route, choose a browser that officially supports the extension you want.</li></ol>
+              <a class="btn small" href="https://www.mozilla.org/firefox/browsers/mobile/android/" target="_blank" rel="noopener noreferrer">Get Firefox for Android ↗</a>
+              <a class="btn secondary small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Then install original uBO ↗</a>
+              <p class="mini-note">Brave for Android's extension implementation and Brave-hosted MV2 catalog are not the same as Brave desktop. Do not assume the desktop <code>brave://settings/extensions/v2</code> catalog is available on stable Android builds.</p>
+            </div></details>
+            <details class="tutorial-group"><summary>Android tablets — browser-by-browser setup notes</summary><div class="tutorial-body">
+              <p>Android tablets use the same extension system as Android phones, but browser menus may move or expand for the larger screen. Follow the instructions for the browser app—not the tablet's screen size.</p>
+              <ul>
+                <li><strong>Firefox / Waterfox:</strong> original uBO from Mozilla Add-ons (rank #1).</li>
+                <li><strong>Quetta:</strong> original uBO through the supported Edge Add-ons or Chrome Web Store extension route (rank #2A), if the current listing is available.</li>
+                <li><strong>Microsoft Edge:</strong> original uBO from Edge Add-ons only when the installed Android build offers it (rank #2B).</li>
+                <li><strong>Vivaldi:</strong> uBO Lite from its supported extension store unless that exact version's MV2 support is confirmed (rank #5).</li>
+                <li><strong>Brave:</strong> the desktop Brave uBO catalog is not a mobile install route; use Firefox or Quetta if you need original uBO.</li>
+                <li><strong>Chrome / Opera / Samsung Internet:</strong> no verified direct extension route in the standard Android app; use a supported browser instead (rank #7).</li>
+              </ul>
+              <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Original uBO for Android Gecko browsers ↗</a>
+              <a class="btn secondary small" href="https://www.quetta.net/blog/how-to-use-browser-extensions-on-android-phone" target="_blank" rel="noopener noreferrer">Quetta extension instructions ↗</a>
+            </div></details>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>iPhone and iPad · iOS / iPadOS</summary>
+          <div class="tutorial-body">
+            <details class="tutorial-group"><summary>Safari on iPhone — rank #6</summary><div class="tutorial-body">
+              <ol><li>Install uBlock Origin Lite from the App Store.</li><li>Open Settings → Apps → Safari → Extensions.</li><li>Select uBlock Origin Lite and turn on Allow Extension.</li><li>Open Safari, visit a website, and use the page menu → Manage Extensions if you need to check it for that site.</li><li>Review site access permissions; some sites may require you to allow the extension on that website.</li><li>If filtering appears inactive, check Safari's website-specific extension permissions and make sure Content Blockers are allowed where Safari exposes that setting.</li></ol>
+              <a class="btn small" href="https://apps.apple.com/us/app/ublock-origin-lite/id6745342698" target="_blank" rel="noopener noreferrer">Get uBOL from the App Store ↗</a>
+              <a class="btn secondary small" href="https://support.apple.com/guide/iphone/get-extensions-iphab0432bf6/ios" target="_blank" rel="noopener noreferrer">Apple's iPhone extension guide ↗</a>
+            </div></details>
+            <details class="tutorial-group"><summary>Safari on iPad — rank #6</summary><div class="tutorial-body">
+              <ol><li>Install uBlock Origin Lite from the App Store.</li><li>Open Settings → Apps → Safari → Extensions.</li><li>Enable uBlock Origin Lite and review its website permissions.</li><li>Open Safari and check Manage Extensions from the page menu if needed.</li></ol>
+              <a class="btn small" href="https://apps.apple.com/us/app/ublock-origin-lite/id6745342698" target="_blank" rel="noopener noreferrer">Get uBOL from the App Store ↗</a>
+              <a class="btn secondary small" href="https://support.apple.com/guide/iphone/get-extensions-iphab0432bf6/ios" target="_blank" rel="noopener noreferrer">Apple's extension guide ↗</a>
+            </div></details>
+            <details class="tutorial-group"><summary>Chrome, Firefox, Brave, Edge, Opera and other non-Safari browsers on iPhone / iPad — rank #7</summary><div class="tutorial-body">
+              <p>On iPhone and iPad, Safari's App Store extension is installed and managed by Safari. It does not install into Chrome, Firefox, Brave, Edge, Opera, or another third-party browser app just because that browser uses WebKit.</p>
+              <ol><li>There is no verified direct uBO/uBOL installation route inside these browser apps through Safari's extension store.</li><li>To use the official uBlock extension on an Apple mobile device, open Safari.</li><li>Install uBlock Origin Lite from the App Store and enable it in Safari's extension settings.</li></ol>
+              <a class="btn small" href="https://apps.apple.com/us/app/ublock-origin-lite/id6745342698" target="_blank" rel="noopener noreferrer">Use uBOL in Safari ↗</a>
+              <p class="mini-note">The App Store version is uBlock Origin Lite, not the original full uBlock Origin.</p>
+            </div></details>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>ChromeOS and Chromebook</summary>
+          <div class="tutorial-body">
+            <details class="tutorial-group"><summary>Standard Chrome on Chromebook — rank #5</summary><div class="tutorial-body">
+              <p>Current standard Chrome builds do not run original uBO's Manifest V2 extension. Use uBlock Origin Lite from the Chrome Web Store.</p>
+              <ol><li>Open Chrome and visit the official uBOL listing.</li><li>Choose Add to Chrome.</li><li>Confirm the extension permissions.</li><li>Open uBOL's options and choose a filtering mode.</li><li>Pin or manage it from the Extensions menu.</li></ol>
+              <a class="btn small" href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh" target="_blank" rel="noopener noreferrer">Get uBlock Origin Lite ↗</a>
+            </div></details>
+            <details class="tutorial-group"><summary>Chromebook with Linux environment and Firefox installed — rank #1</summary><div class="tutorial-body">
+              <p>If your Chromebook administrator allows Linux apps and you install desktop Firefox in that Linux environment, follow the desktop Firefox AMO instructions. This installs uBO inside Linux Firefox, not in ChromeOS Chrome.</p>
+              <ol><li>Enable the Chromebook's Linux development environment only if it is available and permitted on your device.</li><li>Install Firefox through a trusted distribution or official Mozilla channel supported by your Linux environment.</li><li>Open Mozilla Add-ons in Firefox and install original uBO.</li></ol>
+              <a class="btn small" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Install uBO in Firefox ↗</a>
+              <p class="mini-note">School-managed devices may disable Linux or extension installation. Do not try to bypass management restrictions.</p>
+            </div></details>
+          </div>
+        </details>
+
+        <details class="tutorial-group">
+          <summary>Other WebKit browsers, smart TVs, game consoles, e-readers and locked-down devices — rank #7</summary>
+          <div class="tutorial-body">
+            <p>WebKit is a browser engine, not a shared extension store. The Safari App Store extension is built for Safari. Smart TVs, game consoles, e-readers, kiosk browsers, and locked-down devices may not expose any supported extension installation system.</p>
+            <ol><li>Check the device maker's own browser documentation for an official extension system.</li><li>If it specifically supports Safari extensions on Apple platforms, use the Safari Lite tutorial.</li><li>If it has no compatible extension store or official unpacked-extension system, no verified uBlock installation is available on that browser.</li><li>Use a supported desktop or mobile browser if you need uBlock.</li></ol>
+            <p class="mini-note">Do not install unofficial repackaged extension files, modified APKs, or browser add-ons from unknown download sites.</p>
+          </div>
+        </details>
+      </div>
+    </details>
+  </section>
+  <section class="section" id="manual">
+    <div class="section-heading"><div><h2 class="section-title">Advanced downloads</h2><p class="section-intro">For users who specifically need official package files. These are not the recommended route for most devices.</p></div></div>
+    <details class="panel">
+      <summary>Show official release packages (advanced)</summary>
+      <div class="details-content">
+        <p id="release-status" style="color:var(--muted);font-size:10px">Checking the latest stable CRX, ZIP and signed XPI assets from GitHub…</p>
+        <p style="color:var(--muted);font-size:10px">Official signed packages are retrieved dynamically from the latest stable GitHub release. The Chromium CRX is for compatible Chromium browsers; the signed Firefox XPI is for Firefox and compatible Gecko browsers. These files cannot add Manifest V2 support to a browser which has removed it.</p>
+        <div class="guide-action">
+          <a class="btn" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer">Latest original uBO release ↗</a>
+          <a class="btn secondary" data-release-asset="chromiumCrx" href="https://github.com/gorhill/uBlock/releases/latest">Signed Chromium CRX ↗</a>
+          <a class="btn secondary" data-release-asset="chromiumZip" href="https://github.com/gorhill/uBlock/releases/latest">Chromium ZIP package ↗</a>
+          <a class="btn secondary" data-release-asset="firefoxXpi" href="https://github.com/gorhill/uBlock/releases/latest">Signed Firefox XPI ↗</a>
+          <a class="btn secondary" href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" target="_blank" rel="noopener noreferrer">Firefox Add-ons ↗</a>
+          <a class="btn secondary" href="https://github.com/uBlockOrigin/uBOL-home/releases/latest" target="_blank" rel="noopener noreferrer">Latest uBO Lite release ↗</a>
+          <a class="btn ghost" href="https://github.com/gorhill/uBlock/wiki/How-to-install-uBlock-Origin" target="_blank" rel="noopener noreferrer">Official installation notes ↗</a>
+        </div>
+      </div>
+    </details>
+  </section>
+
+
+  <section class="section" id="faq">
+    <div class="section-heading"><div><h2 class="section-title">Quick answers</h2><p class="section-intro">Compatibility, downloads, updates, and what each installation method actually does.</p></div></div>
+    <div class="faq-list">
+      <details class="faq"><summary>What is the difference between uBlock Origin and uBlock Origin Lite?</summary><p>Original uBO is the full-featured Manifest V2 extension with advanced dynamic filtering, per-site rules, a logger, broad filter syntax, and more detailed controls. uBOL is a separate Manifest V3 extension built around declarative rules. It is efficient and blocks ads and trackers, but it cannot reproduce every MV2 capability or the original dynamic filtering workflow.</p></details>
+      <details class="faq"><summary>Is uBlock Origin Lite bad or just a weaker ad blocker?</summary><p>No. uBOL is a legitimate content blocker by Raymond Hill. It uses uBO's default filter sources and can enable additional rulesets. Its limitations are specific: fewer advanced controls, no equivalent dynamic-filtering matrix, and limits imposed by MV3 declarative APIs. For ordinary browsing, some people may see little difference; others who depend on advanced rules will notice.</p></details>
+      <details class="faq"><summary>What is Manifest V2 (MV2) and Manifest V3 (MV3)?</summary><p>They are browser extension platform versions. Original uBO is built for MV2. uBOL is built for MV3. If a browser removes MV2 support, original uBO cannot run there simply because you downloaded a CRX or ZIP.</p></details>
+      <details class="faq"><summary>Does Developer mode make original uBO work in Chrome?</summary><p>No. Developer mode can load an unpacked extension only if the browser still supports that extension manifest version. It does not restore removed MV2 APIs. Current standard Chrome builds require an MV3 extension such as uBOL.</p></details>
+      <details class="faq"><summary>What is the difference between the signed CRX and Chromium ZIP?</summary><p>The CRX is a packaged and signed Chromium extension. It is the simpler package, but a browser may refuse external CRX installation. The ZIP contains the unpacked extension files; you extract it and use the browser's Load unpacked option. Both require MV2 support. The ZIP method is not a bypass for an MV2-disabled browser.</p></details>
+      <details class="faq"><summary>How do I install the signed Chromium CRX?</summary><p>Download the current official CRX. Open the browser's extension manager (often <code>chrome://extensions</code> or a browser-specific equivalent). If the browser documents or allows external CRX installation, follow its supported install prompt. Some browsers block drag-and-drop or external CRX packages. Never disable security protections to force it.</p></details>
+      <details class="faq"><summary>How do I install the Chromium ZIP?</summary><p>Download the official ZIP and extract it first. Keep the extracted <code>ublock</code> folder in a permanent location. Open the browser's Extensions page, enable Developer mode, choose Load unpacked, and select the <code>ublock</code> folder itself. Do not select the ZIP file or only its parent folder. The browser must support MV2 and unpacked extensions.</p></details>
+      <details class="faq"><summary>Will a ZIP installation update automatically?</summary><p>No. A manually loaded folder is not automatically updated by Chrome Web Store or another extension store. To update it, download the newest official ZIP, extract it, replace the files in the same folder, then use the extension manager's Reload control if necessary. Keep your configuration data separate from the downloaded package and do not delete your browser profile.</p></details>
+      <details class="faq"><summary>What is the signed Firefox XPI?</summary><p>An XPI is Firefox's extension package format. The signed Firefox XPI is published by the official uBO release. It is an alternative to Mozilla Add-ons for Firefox-compatible desktop browsers that accept signed XPIs. For most Firefox users, installing from Mozilla Add-ons is simpler.</p></details>
+      <details class="faq"><summary>Why is Firefox Add-ons ranked above the signed XPI?</summary><p>Mozilla Add-ons is the normal in-browser install and update route. Firefox handles installation and updates through its own store. The signed XPI is useful as a manual package alternative, but it is less convenient and may not suit every Firefox fork or mobile setup.</p></details>
+      <details class="faq"><summary>Why does Brave have its own download route?</summary><p>Brave hosts selected MV2 extensions, including uBlock Origin, in a Brave-controlled catalog. Its internal page is <code>brave://settings/extensions/v2</code>. A normal website cannot open a browser-internal URL, so the page provides a copy-address action. Paste it into Brave's address bar.</p></details>
+      <details class="faq"><summary>Does Brave's desktop installation method work on Android or iPhone?</summary><p>Do not assume so. The Brave-hosted MV2 catalog is a desktop route. Brave's Android extension work has been evolving and does not necessarily expose the same catalog or install flow as desktop. On iPhone and iPad, Safari's uBOL extension is app-specific and does not install into Brave.</p></details>
+      <details class="faq"><summary>Does Helium already include uBlock Origin?</summary><p>Helium includes a Helium-specific uBlock Origin fork with Helium's own defaults, filters, and CNAME-uncloaking behavior. It is maintained separately from upstream uBO, so its build may not be identical to the newest upstream release. The exact version gap changes; check Helium's own component and release information rather than assuming it is always a fixed number of versions behind.</p></details>
+      <details class="faq"><summary>Does LibreWolf already include uBlock Origin?</summary><p>Yes. LibreWolf lists uBlock Origin among its included features and customizes some default filter-list settings. Check the Add-ons page to confirm it is enabled. Installing a separate upstream copy may change the defaults or create another extension entry.</p></details>
+      <details class="faq"><summary>Why does this page sometimes fail to detect Helium or another browser fork?</summary><p>Helium deliberately uses Chrome-style web-facing user-agent branding for compatibility. Websites cannot reliably distinguish it from Chrome based only on that identifier. Choose Helium manually in the browser selector. Detection happens in your browser and is not sent to this website's server.</p></details>
+      <details class="faq"><summary>Why is the same OS showing different tutorials for different browsers?</summary><p>Extension support is determined mainly by the browser and its policies, not just Windows, macOS, Linux, or Android. Firefox on Windows can install original uBO, while Chrome on Windows cannot run MV2. On iPhone and iPad, Safari extensions are separate from extensions in other apps.</p></details>
+      <details class="faq"><summary>Can I install Safari's uBlock Origin Lite in Chrome, Firefox, Brave, or another iPhone browser?</summary><p>No. The App Store edition is a Safari extension. Enable it in iOS/iPadOS Safari settings; it does not become an extension inside other browser apps. For other iPhone/iPad browsers, this guide marks the direct route as unavailable.</p></details>
+      <details class="faq"><summary>Does Waterfox include original uBlock Origin?</summary><p>Do not confuse Waterfox's built-in content blocker with the original uBlock Origin extension. Waterfox documents its own filter-based blocker. Waterfox for Android separately supports compatible add-ons from Mozilla Add-ons, so original uBO can be installed there through its add-on flow.</p></details>
+      <details class="faq"><summary>Can I install uBlock Origin on Android?</summary><p>Firefox for Android supports the original uBO through Mozilla Add-ons. Some other Android browsers offer extension support, but their MV2 policy and package installer differ. The browser must specifically support the extension API and installation method; a desktop CRX or ZIP does not work in every Android browser.</p></details>
+      <details class="faq"><summary>Can I install uBlock Origin on an Android tablet?</summary><p>The same browser rules as Android phones apply. Firefox for Android can install the original uBO through AMO. An extension-capable Chromium tablet browser must independently support MV2 and its CRX or unpacked installation method.</p></details>
+      <details class="faq"><summary>What about iPad?</summary><p>Safari on iPad supports uBlock Origin Lite from the App Store. Enable it in Settings → Apps → Safari → Extensions. Other browser apps on iPad cannot use Safari's installed extension.</p></details>
+      <details class="faq"><summary>What about Chromebooks?</summary><p>In standard ChromeOS Chrome, use uBlock Origin Lite from the Chrome Web Store because current Chrome does not run original MV2 uBO. If the Chromebook permits a Linux environment and a compatible Firefox desktop install, uBO can be installed inside that Firefox app. That does not install uBO into ChromeOS Chrome.</p></details>
+      <details class="faq"><summary>Does an unknown Chromium browser automatically support MV2?</summary><p>No. Chromium is a browser engine and codebase, not a promise that a particular browser release keeps MV2 enabled. For an unknown fork, use Lite as the safe default. Only select the MV2-compatible option when the vendor confirms that the exact installed version supports MV2.</p></details>
+      <details class="faq"><summary>Why is Opera treated separately?</summary><p>The official uBO release notes list Opera Add-ons as an installation route. That vendor store listing is a route specific to Opera; CRX and ZIP fallback methods still depend on the current Opera build supporting MV2 and manual installation.</p></details>
+      <details class="faq"><summary>What does “no possible tutorial” mean?</summary><p>It means this guide cannot verify an official uBO or uBOL route inside that browser/device app. It does not mean no other browser on the device can use uBlock. For example, switch to Firefox on Android for original uBO or Safari on iPhone/iPad for uBOL.</p></details>
+      <details class="faq"><summary>How does the website find the latest CRX, ZIP, and XPI?</summary><p>When the page loads, it requests the latest stable uBO release from GitHub's Releases API, then selects the assets whose names end in the official Chromium CRX, Chromium ZIP, and signed Firefox XPI suffixes. If GitHub cannot be reached or an asset is missing, the buttons fall back to the official releases page rather than a made-up download URL.</p></details>
+      <details class="faq"><summary>How do I know the download is official?</summary><p>The CRX, ZIP, and XPI links are selected from the official <code>gorhill/uBlock</code> GitHub release assets. Store buttons link to Mozilla, Brave, Opera, Microsoft, Google, or Apple's official extension distribution pages. Avoid repackaged downloads from unknown third-party websites.</p></details>
+      <details class="faq"><summary>Is this website affiliated with Raymond Hill?</summary><p>No. This is an independent, open-source guide. uBlock Origin and uBlock Origin Lite belong to Raymond Hill (gorhill) and their contributors. The guide links to official project and store downloads and does not claim ownership of the extensions.</p></details>
+      <details class="faq"><summary>Why might Helium still be detected as Chrome?</summary><p>Helium intentionally keeps Chrome-like web-facing user-agent branding for compatibility. A website cannot reliably tell that a Chrome-branded user-agent actually belongs to Helium. Choose Helium manually in the browser selector; this is more honest than guessing based on unreliable signals.</p></details>
+      <details class="faq"><summary>Does Quetta for Android support the original uBlock Origin?</summary><p>Quetta's own support material documents Chrome Web Store and Edge Add-ons extension installation, and its 2026 guide describes running classic uBO in Quetta. Open the official publisher listing from within Quetta and test it in your current build. Quetta's built-in ad blocker is a separate feature, not the uBO extension.</p></details>
+      <details class="faq"><summary>Can I use the same tutorial on an Android tablet as on an Android phone?</summary><p>Usually yes: the extension host is the browser app, not the screen size. The layout of buttons and extension controls may differ on a tablet, but Firefox, Waterfox, Quetta, Vivaldi, and other mobile browser routes depend on the installed app and version.</p></details>
+      <details class="faq"><summary>Can I install original uBO in Brave for Android using the desktop Brave page?</summary><p>No. The desktop <code>brave://settings/extensions/v2</code> catalog is an internal desktop route and is not exposed as the same discoverable catalog on Android. Use the Android extension manager only if your exact stable build offers an official uBO route; otherwise use Firefox or Quetta for Android.</p></details>
+      <details class="faq"><summary>Can Quetta install any Chrome extension?</summary><p>No. Quetta offers access to Chrome Web Store and Edge Add-ons, but extension compatibility varies. An extension may install yet have desktop-only controls or APIs that behave differently on a phone. Follow Quetta's official instructions and verify the extension works after installation.</p></details>
+      <details class="faq"><summary>Does a browser's extension store guarantee Manifest V2 support?</summary><p>No. A store may open and install some extensions while the browser still disables MV2. Store access, CRX handling, unpacked-extension support, and extension API compatibility are separate capabilities.</p></details>
+      <details class="faq"><summary>Why is there a separate no-install recommendation for Tor Browser?</summary><p>The Tor Project strongly discourages installing additional extensions because they may make the browser fingerprint more unique, weaken privacy, or interfere with its tested configuration. This guide therefore ranks no extra extension as the safest recommendation for Tor Browser.</p></details>
+      <details class="faq"><summary>What if my browser is not listed?</summary><p>Choose the closest browser family manually only when you know the vendor's extension support. If you cannot verify MV2, use uBOL in a compatible store. Do not assume a browser supports an extension because it is built on Chromium, Gecko, or WebKit.</p></details>
+      <details class="faq"><summary>What if I use Windows on an ARM device or a Windows tablet?</summary><p>Windows on ARM and Windows tablets use the same browser extension routes as Windows laptops when the browser build supports those extensions. The processor architecture and touchscreen do not change whether the browser supports MV2.</p></details>
+      <details class="faq"><summary>What if I use Linux or BSD?</summary><p>Choose the browser installed on the system. Firefox and compatible Gecko browsers use Mozilla Add-ons; Brave has its own desktop catalog; Chromium CRX and ZIP routes require confirmed MV2 support. The OS itself does not add extension compatibility.</p></details>
+      <details class="faq"><summary>Can I run original uBO and uBlock Origin Lite together?</summary><p>Usually there is little reason to run both in the same browser profile. Their filtering can overlap, and using multiple blockers can make a website issue harder to diagnose. Choose the edition that fits your browser and needs unless you have a specific reason to test both.</p></details>
+      <details class="faq"><summary>How do I know whether the signed CRX is the right file?</summary><p>Choose the official GitHub release asset whose filename ends with <code>.chromium.crx</code>. This package is for Chromium-compatible browsers only and still requires MV2 support. Do not install CRX files from unofficial repackaging sites.</p></details>
+      <details class="faq"><summary>How do I know whether the Chromium ZIP is the right file?</summary><p>Choose the official asset ending with <code>.chromium.zip</code>. It is the unpacked Chromium version. Extract it first, then select the contained <code>ublock</code> folder in the browser's Load unpacked screen. It is not a portable app and it cannot restore MV2 support.</p></details>
+      <details class="faq"><summary>Does the Firefox XPI work on Firefox for Android?</summary><p>For most users, use the Mozilla Add-ons listing directly inside Firefox for Android. Mozilla documents a special install-from-file path for some cases, but the signed XPI is not the simplest or normal mobile path. The tutorial ranks AMO first.</p></details>
+      <details class="faq"><summary>How do I update uBO if it came preinstalled?</summary><p>Use the browser vendor's update channel for its bundled extension. A browser-maintained fork such as Helium's may update on its own schedule and may include different filters or defaults. Do not overwrite the browser's bundled copy unless the vendor documents that workflow.</p></details>
+      <details class="faq"><summary>Why are there different routes for Safari on Mac, iPhone and iPad?</summary><p>They all use Apple's Safari extension system, but the settings screens differ by device. On iPhone/iPad, enable the extension in Settings → Apps → Safari → Extensions. On Mac, use Safari → Settings → Extensions. The App Store listing installs uBOL for Safari, not for every WebKit browser.</p></details>
+      <details class="faq"><summary>What Safari version does uBlock Origin Lite require?</summary><p>The developer's App Store support notes state Safari 18.6 or later is required for the Safari extension. If your Mac, iPhone, or iPad cannot update to a compatible Safari version, the App Store extension may not work on that device.</p></details>
+      <details class="faq"><summary>Can uBlock Origin Lite use custom filters and external filter lists?</summary><p>Yes. Current uBOL supports user-created custom filters and subscriptions to external filter lists. The difference is that uBOL compiles them into Manifest V3 declarative rules and a limited scriptlet library, so this still does not reproduce every filter operation available in original uBO.</p></details>
+      <details class="faq"><summary>Does uBlock Origin Lite have no cosmetic filtering?</summary><p>Not exactly. Cosmetic filtering and scriptlet behavior depend on the selected Basic, Optimal, or Complete mode and the permissions granted to the extension. Basic mode is more limited; Optimal and Complete can enable broader page-level filtering.</p></details>
+      <details class="faq"><summary>Why does the guide show two tutorials at the top?</summary><p>It displays the top-ranked available installation routes for the selected browser and device. Any additional methods, alternatives, and less common device tutorials are kept in the expandable sections below.</p></details>
+      <details class="faq"><summary>Why is Quetta listed separately from other Chromium Android browsers?</summary><p>Quetta's vendor documents support for Chrome Web Store and Edge Add-ons extensions and has published a guide describing classic uBO on Android. That does not mean every extension works perfectly on mobile. Follow Quetta's current install instructions and verify the official Raymond Hill publisher listing.</p></details>
+      <details class="faq"><summary>Why does Vivaldi for Android get a different recommendation from Quetta?</summary><p>Vivaldi documents Chrome Web Store extension installation on Android, but access to the store is not the same as a confirmation that the exact Vivaldi build still runs MV2 uBO. The page therefore recommends Lite by default until MV2 compatibility is verified for that build.</p></details>
+      <details class="faq"><summary>What is the difference between Quetta's built-in blocker and uBlock Origin?</summary><p>Quetta has a built-in ad and tracker blocker as part of the browser, while uBlock Origin is a separate browser extension. Installing the extension is optional; using both may overlap and can complicate troubleshooting.</p></details>
+      <details class="faq"><summary>Why is Tor Browser treated differently from other Gecko browsers?</summary><p>Although Tor Browser is Firefox-based, the Tor Project strongly discourages installing additional extensions because they can make the browser fingerprint more distinctive, weaken privacy, and change its tested configuration. This guide recommends no extra uBlock installation for Tor Browser.</p></details>
+      <details class="faq"><summary>Can I install a desktop CRX or ZIP on a phone or tablet?</summary><p>Only if the exact mobile browser explicitly supports the package format and the extension APIs. A Chromium-based mobile browser may support a store but not external CRX installation or unpacked folders. The phone/tablet tutorial checks each ability separately.</p></details>
+      <details class="faq"><summary>Does the browser's processor or screen size change uBO compatibility?</summary><p>Usually not. Windows ARM, Windows tablets, Android tablets, and Chromebooks still depend mainly on their browser's extension system and policies. A different device layout may change where buttons appear, but it does not restore MV2 support.</p></details>
+      <details class="faq"><summary>Can Brave for Android install the same uBO package as Brave desktop?</summary><p>Not through the same built-in catalog. Brave's desktop uBO catalog at <code>brave://settings/extensions/v2</code> is not exposed through Android's normal Discover Extensions flow. Some Android builds have experimental extension support behind a feature flag and may expose manual CRX installation. Treat this as experimental and version-dependent; if the controls are missing, use Firefox for Android for original uBO.</p></details>
+      <details class="faq"><summary>Is original uBlock Origin officially supported on Microsoft Edge for Android?</summary><p>The original uBO listing can appear in Microsoft's mobile add-ons catalog, but the uBO maintainer has stated that full uBO is not officially supported on mobile Edge; Microsoft's add-ons team provides that listing. uBlock Origin Lite is the officially supported Edge mobile option. Firefox for Android is the recommended supported route for original uBO.</p></details>
+      <details class="faq"><summary>Why does the guide show a signed XPI and a signed CRX as separate downloads?</summary><p>They are different browser package formats. The signed Firefox XPI is for Firefox and compatible Gecko browsers. The signed Chromium CRX is for Chromium browsers that still support the original uBO's Manifest V2 requirements. Neither package can add missing extension APIs to an incompatible browser.</p></details>
+      <details class="faq"><summary>What if my Android browser already includes a uBO build?</summary><p>First check the browser's own extension manager and note the installed version. A vendor-maintained build or fork may have different filters, defaults, and update timing from upstream. Only install the upstream CRX or ZIP if the browser vendor confirms that the mobile build supports that exact package format and MV2.</p></details>
+      <details class="faq"><summary>Can I use the Chromium ZIP on every Chromium browser?</summary><p>No. The browser must still support Manifest V2 and must provide a working Developer mode / Load unpacked workflow. This differs across browser forks and even between desktop and mobile versions of the same browser. The ZIP is not a workaround for MV2 removal.</p></details>
+      <details class="faq"><summary>Why is a browser's extension store not proof that original uBO will work?</summary><p>An extension store can contain Manifest V3 extensions, browser-specific add-ons, or a restricted subset of extensions. The browser must also support uBO's manifest version and required APIs. Check the exact browser version and vendor policy before choosing the CRX or ZIP route.</p></details>
+      <details class="faq"><summary>How are the installation routes ranked?</summary><p>The page stores numeric rank values in its JavaScript and sorts compatible routes before rendering. The order is: #1 Firefox Add-ons, #1A signed Firefox XPI, #2 Brave's hosted uBO catalog, additional official mobile/store routes (#2A–#2C), #3 signed Chromium CRX, #4 Chromium ZIP, #5 uBlock Origin Lite store, #6 Safari App Store, and #7 no verified direct route. A route only appears when the selected browser/device category is eligible for it.</p></details>
+      <details class="faq"><summary>What should I do if automatic detection gets my browser wrong?</summary><p>Use the Browser / browser family selector near the top of the page. Some browsers intentionally report a generic Chrome or Firefox user-agent string to websites, and normal web pages cannot reliably discover their exact identity. The selector changes the tutorial recommendations locally without sending your user-agent to a server.</p></details>
+      <details class="faq"><summary>Can I install both original uBO and uBlock Origin Lite at once?</summary><p>It is generally better to use one content blocker at a time. Running multiple blockers can create overlapping rules, duplicate filtering, or troubleshooting confusion. Choose the edition that matches your browser and features, then disable or remove another blocker if you are switching.</p></details>
+      <details class="faq"><summary>What if my browser supports extensions but the CRX button does not install?</summary><p>Use the browser's own official store if the extension is listed there. Otherwise, try the Chromium ZIP only when both MV2 and Load unpacked are supported. Do not disable security protections or use unofficial repackaged files to force an installation.</p></details>
+      <details class="faq"><summary>Why is Android tablet detection sometimes only an estimate?</summary><p>Web pages can see screen dimensions, but browser zoom, window modes, foldables, split-screen, desktop mode, and user-agent reduction can make a tablet resemble a phone or vice versa. Use the Device / operating system selector to choose Android phone or Android tablet manually when the label is wrong.</p></details>
+      <details class="faq"><summary>Does using Desktop site mode on a phone make it a desktop browser?</summary><p>No. Desktop site mode changes how websites are presented, but it does not turn an Android or iOS browser app into a desktop extension host. Package installation still depends on the mobile browser's own extension manager and APIs.</p></details>
+      <details class="faq"><summary>Can the guide promise that every browser fork is supported?</summary><p>No. Browser forks can change extension APIs, MV2 policy, stores, and package installation without matching upstream Chromium. The guide includes common browser families and manual categories, but the browser's current documentation and exact installed version remain the final authority.</p></details>
+    </div>
+  </section>
+  <section class="section" id="credits">
+    <div class="section-heading"><div><h2 class="section-title">Credits, copyright & license</h2><p class="section-intro">This is an independent installation guide, not the uBlock Origin project.</p></div></div>
+    <div class="credits">
+      <article class="credit-panel"><h3>Full credit to Raymond Hill (gorhill) and contributors</h3><p>uBlock Origin and uBlock Origin Lite are created by Raymond Hill, known as <strong>gorhill</strong>, with contributions from the open-source community. All credit for their code, names, and projects belongs to their respective creators and contributors.</p></article>
+      <article class="credit-panel"><h3>Copyright & GNU GPL v3.0</h3><p>The projects are free, open-source software released under the GNU General Public License v3.0. Copyright remains with its respective holders. This site does not claim ownership or repackage official extension files. Read the <a href="https://github.com/gorhill/uBlock/blob/master/LICENSE.txt" target="_blank" rel="noopener noreferrer">uBO license</a> and <a href="https://github.com/uBlockOrigin/uBOL-home/blob/main/LICENSE.txt" target="_blank" rel="noopener noreferrer">uBOL license</a>.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Independent, unofficial guide · Not affiliated with or endorsed by Raymond Hill or the uBlock Origin project.</span>
+    <div class="footer-links">
+      <a href="https://github.com/Joanmonito65/Get-uBlock-Origin" target="_blank" rel="noopener noreferrer">This website's open-source code ↗</a>
+      <a href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener noreferrer">Original uBO source</a>
+      <a href="https://github.com/uBlockOrigin/uBOL-home" target="_blank" rel="noopener noreferrer">uBO Lite source</a>
+      <a href="https://github.com/gorhill/uBlock/wiki" target="_blank" rel="noopener noreferrer">uBO Wiki</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const themeButtons = Array.from(document.querySelectorAll("[data-theme-choice]"));
+  const validThemes = new Set(["blue", "red-light", "red-dark"]);
+  function applyTheme(theme) {
+    if (!validThemes.has(theme)) theme = "blue";
+    document.body.dataset.theme = theme;
+    themeButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme)));
+    try { localStorage.setItem("uBoGuideTheme", theme); } catch (_) {}
+  }
+  let storedTheme = "blue";
+  try { storedTheme = localStorage.getItem("uBoGuideTheme") || "blue"; } catch (_) {}
+  applyTheme(storedTheme);
+  themeButtons.forEach(button => button.addEventListener("click", () => applyTheme(button.dataset.themeChoice)));
+
+  const URLS = {
+    uboFirefox: "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/",
+    ubolFirefox: "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin-lite/",
+    ubolChrome: "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
+    ubolEdge: "https://microsoftedge.microsoft.com/addons/detail/ublock-origin-lite/cimighlppcgcoapaliogpjjdehbnofhn",
+    uboEdge: "https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak",
+    ubolSafari: "https://apps.apple.com/us/app/ublock-origin-lite/id6745342698",
+    opera: "https://addons.opera.com/en/extensions/details/ublock/",
+    waterfoxAndroid: "https://www.waterfox.com/support/android/add-ons-waterfox-android/",
+    braveInternal: "brave://settings/extensions/v2",
+    braveInfo: "https://brave.com/blog/brave-shields-manifest-v3/",
+    braveAndroidExtensions: "https://github.com/brave/brave-browser/issues/62519",
+    appleIOS: "https://support.apple.com/guide/iphone/get-extensions-iphab0432bf6/ios",
+    appleMac: "https://support.apple.com/guide/safari/change-extensions-settings-sfri32153/mac",
+    mozillaAndroid: "https://support.mozilla.org/en-US/kb/find-and-install-add-ons-firefox-android",
+    firefoxAndroid: "https://www.mozilla.org/firefox/browsers/mobile/android/",
+    quettaAndroid: "https://www.quetta.net/blog/how-to-use-browser-extensions-on-android-phone",
+    quettaSupport: "https://www.quetta.net/",
+    vivaldiAndroid: "https://help.vivaldi.com/android/android-tools/extensions-on-android/",
+    torAddons: "https://support.torproject.org/tor-browser/features/plugins/",
+    releases: "https://github.com/gorhill/uBlock/releases/latest",
+    ubolReleases: "https://github.com/uBlockOrigin/uBOL-home/releases/latest",
+    ubolFaq: "https://github.com/uBlockOrigin/uBOL-home/wiki/Frequently-asked-questions-%28FAQ%29",
+    uboWiki: "https://github.com/gorhill/uBlock/wiki",
+    helium: "https://github.com/imputnet/helium",
+    librewolf: "https://librewolf.net/docs/features/",
+    chromeMV2: "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline"
+  };
+
+  // The priority values are intentionally stored in code and used to sort every recommendation.
+  // Additional official stores are added between the numbered user-requested routes.
+  const ROUTE_RANK = Object.freeze({
+    firefoxStore: 1,
+    firefoxXpi: 1.01,
+    braveCatalog: 2,
+    quettaStore: 2.01,
+    edgeAndroidStore: 2.02,
+    operaStore: 2.03,
+    chromiumCrx: 3,
+    chromiumZip: 4,
+    liteStore: 5,
+    safariAppStore: 6,
+    noRoute: 7,
+    switchAndroidFirefox: 1.02,
+    vivaldiCheck: 5.1
+  });
+
+  function detectOS(ua) {
+    const touchMac = /Macintosh|Mac OS X/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+    if (/iPhone|iPod/i.test(ua)) return {name:"iPhone",family:"ios",form:"phone",icon:"▣"};
+    if (/iPad/i.test(ua) || touchMac) return {name:"iPad",family:"ios",form:"tablet",icon:"▣"};
+    if (/Android/i.test(ua)) {
+      const tablet = Math.min(screen.width || 0, screen.height || 0) >= 600;
+      return {name:tablet ? "Android tablet" : "Android phone",family:"android",form:tablet ? "tablet" : "phone",icon:"▣"};
+    }
+    if (/CrOS/i.test(ua)) { const tablet = (navigator.maxTouchPoints || 0) > 1 && Math.max(screen.width || 0, screen.height || 0) < 1100; return {name:tablet ? "ChromeOS tablet" : "ChromeOS Chromebook",family:"chromeos",form:tablet ? "tablet" : "laptop",icon:"▦"}; }
+    if (/Windows/i.test(ua)) { const tablet = (navigator.maxTouchPoints || 0) > 1; return {name:tablet ? "Windows touchscreen / 2-in-1" : "Windows desktop / laptop",family:"windows",form:tablet ? "tablet" : "desktop",icon:"▦"}; }
+    if (/Mac OS X|Macintosh/i.test(ua)) return {name:"macOS desktop / laptop",family:"mac",form:"desktop",icon:"▦"};
+    if (/FreeBSD|OpenBSD|NetBSD/i.test(ua)) return {name:"BSD desktop / laptop",family:"bsd",form:"desktop",icon:"▦"};
+    if (/Linux|X11/i.test(ua)) return {name:"Linux desktop / laptop",family:"linux",form:"desktop",icon:"▦"};
+    return {name:"Unknown device",family:"unknown",form:"unknown",icon:"⌁"};
+  }
+
+  function getBrandString() {
+    try {
+      return navigator.userAgentData && Array.isArray(navigator.userAgentData.brands)
+        ? navigator.userAgentData.brands.map(item => item.brand).join(" ")
+        : "";
+    } catch (_) { return ""; }
+  }
+
+  function detectBrowser(ua) {
+    const identity = ua + " " + getBrandString();
+    const android = /Android/i.test(identity);
+    // Some Chromium forks deliberately report Chrome branding. Detect known vendor tokens,
+    // then offer a manual selector for browsers such as Helium that hide their identity.
+    if (/Helium|imputnet/i.test(identity)) return "Helium";
+    if (/LibreWolf/i.test(identity)) return "GeckoBundled";
+    if (/TorBrowser|Tor Browser/i.test(identity)) return "TorBrowser";
+    if (android && /Quetta/i.test(identity)) return "AndroidQuetta";
+    if (android && /EdgA?\//i.test(identity)) return "AndroidEdge";
+    if (android && /Vivaldi/i.test(identity)) return "AndroidVivaldi";
+    if (android && /Brave/i.test(identity)) return "AndroidBrave";
+    if (android && (/OPR\//i.test(identity) || /Opera/i.test(identity))) return "AndroidOpera";
+    if (android && /Waterfox/i.test(identity)) return "AndroidWaterfox";
+    if (android && /Firefox\//i.test(identity)) return "AndroidFirefox";
+    if (/Waterfox|Floorp|Zen Browser|MullvadBrowser/i.test(identity)) return "GeckoOther";
+    if (/Brave/i.test(identity)) return "Brave";
+    if (/EdgA?\//i.test(identity) || /EdgiOS\//i.test(identity)) return "EdgeNoMV2";
+    if (/OPiOS\//i.test(identity) || /OPR\/|Opera/i.test(identity)) return "Opera";
+    if (/Vivaldi/i.test(identity)) return "VivaldiNoMV2";
+    if (/SamsungBrowser/i.test(identity)) return android ? "AndroidNoExtensions" : "ChromiumNoMV2";
+    if (/FxiOS\//i.test(identity) || /Firefox\//i.test(identity)) return "Firefox";
+    if (/Gecko\//i.test(identity) && !/like Gecko/i.test(identity)) return "GeckoOther";
+    if (/CriOS\//i.test(identity) || (/Chrome\//i.test(identity) && !/Chromium/i.test(identity))) return android ? "AndroidNoExtensions" : "ChromeNoMV2";
+    if (/Chromium\//i.test(identity)) return "ChromiumUnknown";
+    if (/Safari\//i.test(identity) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox/i.test(identity)) return "Safari";
+    return "ChromiumUnknown";
+  }
+
+  function escapeText(value) { return String(value); }
+
+  function makeCard(index, item, featured) {
+    const card = document.createElement("article");
+    card.className = "guide-card" + (featured ? " featured" : "");
+    const kicker = document.createElement("div");
+    kicker.className = "guide-kicker";
+    kicker.textContent = item.kicker || (featured ? "✦ Best-ranked supported route" : "↗ Next-ranked alternative");
+    const rank = document.createElement("span");
+    rank.className = "guide-rank";
+    rank.textContent = item.rankDisplay || ("Rank #" + item.rank);
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    const summary = document.createElement("p");
+    summary.className = "summary";
+    summary.textContent = item.summary;
+    const steps = document.createElement("ol");
+    steps.className = "guide-steps";
+    (item.steps || []).forEach((step, i) => {
+      const li = document.createElement("li");
+      const dot = document.createElement("span");
+      dot.className = "step-dot";
+      dot.textContent = String(i + 1).padStart(2, "0");
+      const text = document.createElement("span");
+      text.textContent = escapeText(step);
+      li.append(dot, text);
+      steps.append(li);
+    });
+    const actions = document.createElement("div");
+    actions.className = "guide-action";
+    (item.actions || []).forEach(action => {
+      const a = document.createElement("a");
+      a.className = "btn" + (action.secondary ? " secondary" : "");
+      a.href = action.href || URLS.releases;
+      a.textContent = action.label;
+      if (action.asset) {
+        a.dataset.releaseAsset = action.asset;
+        a.href = URLS.releases;
+        a.title = "The page will point this button to the matching asset from the latest stable release.";
+      } else if (action.copy) {
+        a.href = "#";
+        a.addEventListener("click", async event => {
+          event.preventDefault();
+          let copied = false;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(action.copy);
+              copied = true;
+            }
+          } catch (_) {}
+          if (!copied) {
+            const field = document.createElement("textarea");
+            field.value = action.copy;
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.append(field);
+            field.select();
+            try { copied = document.execCommand("copy"); } catch (_) {}
+            field.remove();
+          }
+          a.textContent = copied ? "Copied — paste in Brave's address bar" : "Copy address: " + action.copy;
+        });
+      } else {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      actions.append(a);
+    });
+    card.append(kicker, rank, title, summary, steps, actions);
+    if (item.note) {
+      const note = document.createElement("div");
+      note.className = "mini-note";
+      note.textContent = item.note;
+      card.append(note);
+    }
+    return card;
+  }
+
+  function guide(rankKey, title, summary, steps, actions, note, rankDisplay) {
+    const rankLabels = {
+      firefoxStore:"Rank #1",
+      firefoxXpi:"Rank #1A · signed XPI",
+      braveCatalog:"Rank #2",
+      quettaStore:"Rank #2A · Quetta extension store",
+      edgeAndroidStore:"Rank #2B · Edge Android store",
+      operaStore:"Rank #2C · Opera Add-ons",
+      chromiumCrx:"Rank #3",
+      chromiumZip:"Rank #4",
+      liteStore:"Rank #5",
+      safariAppStore:"Rank #6",
+      noRoute:"Rank #7",
+      switchAndroidFirefox:"Rank #1 · switch to Firefox for Android",
+      vivaldiCheck:"Compatibility check before package installation"
+    };
+    return {rank:ROUTE_RANK[rankKey],rankDisplay:rankDisplay || rankLabels[rankKey] || ("Rank #" + ROUTE_RANK[rankKey]),title,summary,steps,actions,note};
+  }
+
+  function makeGuides(os, browser) {
+    const desktop = ["windows","mac","linux","bsd","chromeos"].includes(os.family);
+    const phoneOrTablet = ["android","ios"].includes(os.family);
+    const firefoxStore = guide("firefoxStore","Install original uBlock Origin from Firefox Add-ons",
+      "The preferred route for Firefox and compatible Gecko browsers. Mozilla handles signing, installation, and updates.",
+      ["Open the official uBlock Origin listing in Firefox or a compatible Gecko browser.","Select Add to Firefox (or the browser's equivalent add-on install control).","Review the permissions prompt and confirm the installation.","Open the Extensions / Add-ons manager and make sure uBlock Origin is enabled.","Open the uBO popup or dashboard to confirm it is running."],
+      [{label:"Install original uBlock Origin from Firefox Add-ons ↗",href:URLS.uboFirefox}],
+      "Rank #1. This route is for Gecko browsers with compatible WebExtensions support. On iPhone and iPad, Firefox is not a Gecko extension host; use Safari's App Store Lite route instead.");
+    const firefoxXpi = guide("firefoxXpi","Install the signed Firefox XPI",
+      "Official signed Firefox package for desktop Firefox and compatible Gecko-based desktop browsers.",
+      ["Download the latest stable asset ending in .firefox.signed.xpi from the official uBO release.","Open the downloaded XPI in the target Gecko browser. Depending on the browser, drag it into the browser window or use the Add-ons manager's install-from-file control.","Review the install prompt and confirm.","Open the add-ons manager and verify uBlock Origin is enabled.","If the browser rejects the package or reports it is incompatible, use the Firefox Add-ons store instead."],
+      [{label:"Download signed Firefox XPI ↗",asset:"firefoxXpi"}],
+      "This is a more manual alternative to AMO. It is intended for desktop Gecko environments; Firefox for Android users should use Mozilla Add-ons.",
+      "Rank #1A · Signed XPI");
+    const braveCatalog = guide("braveCatalog","Download with Brave",
+      "Brave desktop's own hosted catalog is the best route for its supported Manifest V2 uBlock Origin build.",
+      ["Copy Brave's internal address with the button below.","Paste brave://settings/extensions/v2 into Brave's address bar and press Enter.","Find uBlock Origin in Brave's hosted catalog and use its install / enable action.","Open brave://extensions and verify uBlock Origin is installed and enabled."],
+      [{label:"Copy Brave's uBO catalog address",copy:URLS.braveInternal}],
+      "Rank #2. This is a desktop Brave route. The website cannot directly open a brave:// internal settings page.");
+    const operaStore = guide("operaStore","Install original uBlock Origin from Opera Add-ons",
+      "The upstream uBO release notes identify Opera Add-ons as an official installation route.",
+      ["Open the official uBlock Origin listing in Opera Add-ons.","Choose Add to Opera and review the permission prompt.","Confirm the extension appears in opera://extensions and is enabled.","If Opera reports the extension is incompatible, do not force the install; use Lite if available in your store."],
+      [{label:"Install original uBO from Opera Add-ons ↗",href:URLS.opera}],
+      "Additional official store route, ranked between Brave's hosted catalog and a manual CRX package.",
+      "Rank #2C · Opera Add-ons");
+    const quettaStore = guide("quettaStore","Install original uBlock Origin from Quetta's extension store",
+      "Quetta for Android supports compatible Chrome Web Store and Edge Add-ons extensions, and its publisher documents classic uBlock Origin support. Use the official Raymond Hill listing shown by Quetta's supported store.",
+      ["Update Quetta from its official app source before installing an extension.","Open Quetta's Extensions area from the browser menu.","Choose the supported Edge Add-ons store (or Chrome Web Store if the official uBO listing is available there in your region/build).","Search for uBlock Origin and verify that the publisher is Raymond Hill / gorhill before installing.","Open Quetta's extension manager, confirm uBlock Origin is enabled, and test its popup on a webpage.","If the official listing is unavailable or the extension does not run correctly, do not sideload an unrelated build; use Firefox for Android as the reliable full-uBO route."],
+      [{label:"Original uBlock Origin on Edge Add-ons ↗",href:URLS.uboEdge},{label:"Quetta's Android extension instructions ↗",href:URLS.quettaAndroid,secondary:true}],
+      "Rank #2A · Quetta's Android store route. Quetta's extension support is browser-specific; store access alone does not make every desktop extension fully mobile-compatible.");
+    const androidEdgeStore = guide("edgeAndroidStore","Install original uBlock Origin from Edge Add-ons on Android",
+      "Some Edge for Android builds expose the original uBO listing in Microsoft Edge Add-ons. Important: the uBO maintainer has stated that full uBO is not officially supported on mobile Edge; the listing is provided by Microsoft's add-ons team, so mobile-specific issues may not be supported upstream. uBO Lite is the officially supported Edge mobile option.",
+      ["Update Microsoft Edge for Android from its official app store.","Open Edge's menu and check whether an Extensions section is available in your build.","Open the official original uBlock Origin listing in Microsoft Edge Add-ons.","If your Edge build offers Get / Add, you can try installing it and confirm the browser's prompt.","Open Edge → Extensions and verify the add-on appears and is enabled.","Treat this as an optional, unsupported mobile build. If it fails or behaves unexpectedly, use uBlock Origin Lite for the supported Edge mobile route, or Firefox for Android for the full uBO experience."],
+      [{label:"Original uBO listing on Edge Add-ons ↗",href:URLS.uboEdge},{label:"Officially supported uBO Lite for Edge ↗",href:URLS.ubolEdge,secondary:true}],
+      "Rank #2B · conditional Edge Android store listing, not an upstream-supported mobile uBO platform. The app version and region can affect availability.",
+      "Rank #2B · Edge Android (conditional)");
+    const chromiumCrx = guide("chromiumCrx","Download the signed Chromium CRX",
+      "Official signed upstream package for a Chromium browser that still supports Manifest V2.",
+      ["Download the current official file ending in .chromium.crx.","Open the browser's Extensions page (often chrome://extensions, brave://extensions, or opera://extensions).","Enable Developer mode only if the browser's own supported CRX installation flow requires it.","If the browser accepts external CRX packages, drag the downloaded file onto the Extensions page or follow the install prompt.","If the browser blocks the package, do not disable security protections. Use the ZIP only if MV2 and Load unpacked are supported."],
+      [{label:"Download signed Chromium CRX ↗",asset:"chromiumCrx"}],
+      "Rank #3. A signed CRX may still be rejected by browser policy. Downloading it does not make an MV2-disabled browser compatible.");
+    const chromiumZip = guide("chromiumZip","Download the Chromium ZIP and load it unpacked",
+      "The official unpacked Chromium build for browsers that still run MV2 and explicitly support loading unpacked extensions.",
+      ["Download the official file ending in .chromium.zip.","Extract the ZIP with your operating system's archive tool.","Keep the extracted ublock folder in a permanent location. Do not move or delete it after loading.","Open the browser's Extensions page and enable Developer mode.","Select Load unpacked and choose the extracted ublock folder itself—not the ZIP file and not just its parent folder.","Confirm the extension appears, is enabled, and can open its uBO popup/dashboard."],
+      [{label:"Download Chromium ZIP ↗",asset:"chromiumZip"}],
+      "Rank #4. This is a manual installation and update method. It requires both MV2 support and an unpacked-extension loader.");
+    const braveAndroidCrx = guide("chromiumCrx","Try the signed Chromium CRX in Brave for Android (experimental)",
+      "Brave Android's extension support is being introduced separately from desktop Brave. In builds with the Android extensions feature enabled, a manual CRX route may be available; this is experimental and not the same as the desktop Brave-hosted uBO catalog.",
+      ["Update Brave for Android from its official app store.","Open brave://flags/#brave-android-extensions in Brave. If the Brave Android extensions flag is present in your build, enable it and relaunch the browser. If the flag is absent, stop here; this route is not available in your build.","Open Brave Settings → Extensions and confirm that extension management is available.","Download the signed upstream Chromium CRX from the official uBlock Origin release.","Use the local CRX install option only if Brave's extension manager explicitly exposes one. If it does not, do not try to force the install.","After installation, confirm that uBlock Origin appears in the extension manager and that the extension actually works on normal webpages."],
+      [{label:"Download signed Chromium CRX ↗",asset:"chromiumCrx"},{label:"Brave Android extension status / limitations ↗",href:URLS.braveAndroidExtensions,secondary:true}],
+      "Rank #3 · experimental, flag-gated Android route. The Brave-hosted brave://settings/extensions/v2 catalog is not currently exposed in Android's Discover Extensions flow. This can change as Brave develops Android extension support.",
+      "Rank #3 · experimental Brave Android CRX");
+    const braveAndroidZip = guide("chromiumZip","Try the Chromium ZIP in Brave for Android (only if Load unpacked is available)",
+      "This is an advanced fallback only for Brave Android builds that expose both MV2 support and a working Load unpacked control. Many builds will not provide this workflow.",
+      ["Download the official Chromium ZIP and extract it using Android's Files app or archive manager.","Open Brave → Settings → Extensions and confirm that Developer mode and Load unpacked are both present.","If both controls are available, choose Load unpacked and select the extracted ublock folder.","If either control is missing, stop. Do not assume that the desktop Brave instructions apply to Android.","Confirm the extension appears and works. Updates to this installation must be performed manually by replacing the extracted folder contents."],
+      [{label:"Download Chromium ZIP ↗",asset:"chromiumZip"},{label:"Brave Android extension status / limitations ↗",href:URLS.braveAndroidExtensions,secondary:true}],
+      "Rank #4 · conditional Android fallback; only use if the exact app build exposes Developer mode and Load unpacked.",
+      "Rank #4 · conditional Brave Android ZIP");
+    const androidBundled = guide("chromiumCrx","Install the latest upstream Chromium CRX",
+      "Your selected Android Chromium browser is reported to include uBlock Origin. The included build may be browser-maintained and can lag the latest upstream release. Only replace or add an upstream build if the browser vendor confirms that its extension manager accepts the official package.",
+      ["Open the browser's Extensions page and confirm that the bundled uBlock Origin is already installed and enabled.","Open the extension's details and note the version shown by the browser, if available.","Compare it with the latest stable upstream version on the official uBlock Origin releases page.","If you specifically want the upstream build and the vendor confirms CRX installation is supported, download the signed Chromium CRX.","Use the browser's supported local CRX install flow; if it rejects the package, do not bypass browser protections.","Avoid running duplicate content blockers at the same time. If you replace the bundled extension, follow the browser vendor's documented process."],
+      [{label:"Download signed Chromium CRX ↗",asset:"chromiumCrx"}],
+      "Rank #3. This setup is for Android Chromium browsers whose vendor confirms a bundled uBO build and a supported upstream CRX installation path.",
+      "Rank #3 · upstream Chromium CRX");
+    const androidBundledZip = guide("chromiumZip","Download the Chromium ZIP (conditional Android route)",
+      "Use this only if the exact Android browser build has a working Developer mode and Load unpacked feature. Many mobile extension managers do not expose these desktop controls.",
+      ["Download the official Chromium ZIP from the latest stable uBO release.","Extract the ZIP with the Android Files app or a trusted archive utility; keep the extracted ublock folder intact.","Open the browser's Extensions manager and confirm that both Developer mode and Load unpacked are present.","Choose Load unpacked and select the extracted ublock folder only if the browser explicitly supports this workflow.","If either control is missing, stop and use the signed CRX route only if supported, or keep the browser's included build."],
+      [{label:"Download Chromium ZIP ↗",asset:"chromiumZip"}],
+      "Rank #4 · conditional mobile ZIP route; it is not supported by every Android browser.",
+      "Rank #4 · conditional Android ZIP");
+
+    const liteStore = (store="chrome") => guide("liteStore","Install uBlock Origin Lite",
+      "The official Manifest V3 uBlock extension for browsers where original MV2 uBO cannot run, or when you prefer Lite.",
+      ["Open the official uBlock Origin Lite listing for your browser.","Choose Add to Chrome, Get, Add to Firefox, or the store's equivalent button.","Review requested permissions and confirm.","Open uBOL's popup/options and choose Basic, Optimal, or Complete filtering mode as appropriate.","Grant the required website access if you want the corresponding filtering features, then verify uBOL is enabled in the extension manager."],
+      [{label:store==="edge"?"Get uBlock Origin Lite for Edge ↗":store==="firefox"?"Get uBlock Origin Lite for Firefox ↗":"Get uBlock Origin Lite ↗",href:store==="edge"?URLS.ubolEdge:store==="firefox"?URLS.ubolFirefox:URLS.ubolChrome}],
+      "Rank #5. uBOL is a separate MV3 extension. It does not reproduce original uBO's full dynamic filtering or every advanced filter capability.");
+    const safariStore = guide("safariAppStore","Install uBlock Origin Lite from the App Store",
+      "The official uBlock option for Safari on macOS, iPhone, and iPad is the App Store edition of uBlock Origin Lite.",
+      os.family==="ios" ? (os.form==="tablet"
+        ? ["Install uBlock Origin Lite from the App Store.","Open Settings → Apps → Safari → Extensions.","Select uBlock Origin Lite and enable it. Review its website permissions.","Open Safari and check the page menu → Manage Extensions if you need to verify it for a site."]
+        : ["Install uBlock Origin Lite from the App Store.","Open Settings → Apps → Safari → Extensions.","Select uBlock Origin Lite and turn on Allow Extension.","Open Safari, visit a page, and check Manage Extensions from the page menu if needed."])
+        : ["Open the App Store listing for uBlock Origin Lite on your Mac.","Install it, then open Safari → Settings → Extensions.","Enable uBlock Origin Lite and review website permissions.","Visit a page in Safari and confirm the extension is active."],
+      [{label:"Get uBlock Origin Lite from the App Store ↗",href:URLS.ubolSafari},{label:"Apple's extension setup guide ↗",href:os.family==="ios"?URLS.appleIOS:URLS.appleMac,secondary:true}],
+      "Rank #6. This is for Safari only. It does not install an extension into every browser that uses WebKit.");
+    const noRoute = guide("noRoute","No supported direct uBlock installation route in this browser",
+      "This browser/device combination does not have a verified official extension installation path for original uBO or uBOL.",
+      ["Check the browser's own documentation for a supported extension store or extension manager.","Do not try a desktop CRX, ZIP, or Firefox XPI in a browser that cannot load that format.","Choose a supported browser for the device: Firefox for Android for original uBO, or Safari on Apple mobile devices for uBOL.","If this is a managed school or work device, follow its administrator's rules rather than trying to bypass restrictions."],
+      [],
+      "Rank #7. This means no verified direct route inside the selected app—not that no browser on the device can use uBlock.");
+    const liteExtraFirefox = liteStore("firefox");
+    const liteExtraChromium = liteStore("chrome");
+
+    if (os.family==="unsupported") return {browserLabel:browserLabel(browser),prebuilt:"This device category does not provide a verified browser extension installation system for uBO or uBOL.",guides:[noRoute],extras:[]};
+
+    // Apple mobile browsers other than Safari cannot host Safari's App Store extension.
+    if (os.family==="ios") {
+      if (browser==="Safari") return {browserLabel:"Safari",prebuilt:"",guides:[safariStore],extras:[]};
+      return {browserLabel:browserLabel(browser),prebuilt:"Safari's uBlock Origin Lite App Store extension is installed and managed by Safari. It does not become an extension for Chrome, Firefox, Brave, or another iPhone/iPad browser.",guides:[noRoute],extras:[guide("safariAppStore","Switch to Safari to use uBlock Origin Lite","If you want the official uBlock extension on iPhone or iPad, use Safari for this extension.",["Open Safari.","Install uBlock Origin Lite from the App Store.","Enable it in Settings → Apps → Safari → Extensions."],[{label:"Get uBOL for Safari ↗",href:URLS.ubolSafari}],"This is a switch-browser suggestion, not an installation inside the currently selected browser.","Rank #6 · Safari only")]};
+    }
+
+    // Android and Android tablets need app-specific extension instructions.
+    if (os.family==="android") {
+      if (browser==="TorBrowser") return {browserLabel:"Tor Browser for Android",prebuilt:"The Tor Project strongly discourages additional add-ons on desktop and Android because they can change the browser fingerprint or weaken privacy. Keep the tested default configuration.",guides:[noRoute],extras:[]};
+      if (browser==="Firefox" || browser==="AndroidFirefox") {
+        return {browserLabel:"Firefox for Android",prebuilt:"The same Mozilla Add-ons route works on Android phones and tablets. The signed XPI is not the normal mobile install method; use the in-browser AMO listing.",guides:[firefoxStore],extras:[liteExtraFirefox]};
+      }
+      if (browser==="AndroidWaterfox" || (browser==="GeckoOther" && /android/i.test(navigator.userAgent||""))) {
+        return {browserLabel:"Waterfox for Android",prebuilt:"Waterfox for Android supports compatible add-ons from Mozilla Add-ons. Waterfox's own built-in blocker is not the same as the uBlock Origin extension.",guides:[firefoxStore],extras:[liteExtraFirefox]};
+      }
+      if (browser==="AndroidChromiumBundled") {
+        return {browserLabel:"Android Chromium browser with uBO preinstalled",prebuilt:"Your browser is selected as one whose vendor bundles a uBlock Origin build. Check its version and vendor release notes; browser-maintained builds can follow a different update schedule and may lag upstream. Only use official upstream packages if the vendor confirms they work in this mobile extension manager.",guides:[androidBundled,androidBundledZip],extras:[liteExtraChromium]};
+      }
+      if (browser==="AndroidQuetta") {
+        return {browserLabel:"Quetta for Android",prebuilt:"Quetta has its own built-in ad/tracker blocker; that is not the uBlock Origin extension. Quetta also supports selected extensions from Chrome Web Store and Edge Add-ons, and its publisher documents classic uBO support. Install only the listing published by Raymond Hill and test it in your current Quetta build.",guides:[quettaStore],extras:[liteStore("chrome")]};
+      }
+      if (browser==="AndroidEdge" || browser==="EdgeNoMV2") {
+        return {browserLabel:"Microsoft Edge for Android",prebuilt:"Some Edge Android builds expose the original uBO listing, but the uBO maintainer has said full uBO is not officially supported on mobile Edge; Microsoft’s add-ons team provides the listing independently. Expect possible mobile-specific issues. uBlock Origin Lite is the officially supported Edge mobile route.",guides:[androidEdgeStore,liteStore("edge")],extras:[]};
+      }
+      if (browser==="AndroidVivaldi") {
+        return {browserLabel:"Vivaldi for Android",prebuilt:"Vivaldi for Android supports installing compatible extensions from the Chrome Web Store. That does not prove the exact installed build still supports original uBO's Manifest V2 APIs. Use Lite unless Vivaldi's current documentation confirms MV2 for your version.",guides:[liteStore("chrome")],extras:[guide("vivaldiCheck","Check Vivaldi's Android extension support before using an MV2 package","Only use CRX or ZIP if your exact Vivaldi for Android build explicitly supports MV2 and the matching installation format.",["Open Vivaldi's official Android extension instructions.","Check whether the installed version still supports the original uBO manifest/API requirements.","Only if confirmed, choose the generic Android MV2 package tutorial below; otherwise stay with Lite."],[{label:"Vivaldi's Android extension instructions ↗",href:URLS.vivaldiAndroid}],"Do not infer MV2 support just because the Chrome Web Store opens.","Compatibility check") ]};
+      }
+      if (browser==="AndroidBrave") {
+        return {browserLabel:"Brave for Android",prebuilt:"Brave's desktop-only brave://settings/extensions/v2 catalog is not exposed through the same Discover Extensions flow on Android. Some newer Android builds expose extension management behind a feature flag; the signed CRX route below is experimental and may not be available in your build.",guides:[braveAndroidCrx],extras:[braveAndroidZip,liteExtraChromium,guide("switchAndroidFirefox","Use Firefox for Android for the fully supported original uBlock Origin route","If Brave Android does not expose the experimental extension manager or rejects the CRX, Firefox for Android is the straightforward supported route for original uBO.",["Install or open Firefox for Android.","Open Mozilla's official uBlock Origin add-on listing in Firefox.","Tap Add to Firefox, review the permissions prompt, and confirm.","Open Firefox's Extensions menu and verify uBO is enabled."],[{label:"Get Firefox for Android ↗",href:URLS.firefoxAndroid},{label:"Install original uBO from Mozilla Add-ons ↗",href:URLS.uboFirefox,secondary:true}],"This installs uBO in Firefox, not inside Brave.","Alternative browser · Rank #1")]};
+      }
+      if (browser==="AndroidOpera" || browser==="AndroidNoExtensions" || browser==="AndroidStoreUnknown") {
+        const canInstallLite = browser==="AndroidStoreUnknown";
+        return {browserLabel:browserLabel(browser),prebuilt:canInstallLite
+          ? "This browser reports or was selected as having an extension store, but its Manifest V2 support is unconfirmed. The safe route is Lite through the browser's supported store; do not try CRX/ZIP unless its vendor confirms MV2 and package installation."
+          : "This Android app does not have a verified official uBlock extension route in its current mobile extension system. Desktop CRX and ZIP packages do not automatically work on Android.",
+          guides:canInstallLite?[liteStore("chrome")]:[noRoute],
+          extras:[guide("switchAndroidFirefox","Use Firefox for Android for the original uBlock Origin","Firefox for Android offers the original extension through Mozilla Add-ons.",["Install Firefox for Android.","Open the official uBlock Origin listing in Firefox.","Tap Add to Firefox and confirm."],[{label:"Get Firefox for Android ↗",href:URLS.firefoxAndroid},{label:"Install original uBO ↗",href:URLS.uboFirefox,secondary:true}],"This installs uBO in Firefox, not inside the selected browser.","Alternative browser · Rank #1")]};
+      }
+      if (browser==="AndroidExtensions") {
+        return {browserLabel:"Android Chromium browser confirmed to support MV2",prebuilt:"Use CRX and ZIP only if the browser vendor confirms MV2 in the exact installed version and explicitly supports the matching installation flow.",guides:[chromiumCrx,chromiumZip],extras:[liteExtraChromium]};
+      }
+      return {browserLabel:browserLabel(browser),prebuilt:"Android extension support depends on the exact browser app and version. A Chromium engine alone does not guarantee Chrome Web Store, CRX, ZIP, or MV2 support.",guides:[noRoute],extras:[liteStore("chrome")]};
+    }
+
+    if (browser==="TorBrowser") return {browserLabel:"Tor Browser",prebuilt:"The Tor Project strongly discourages installing additional extensions because they can change your browser fingerprint, weaken privacy, and increase attack surface. Tor Browser's built-in NoScript is tested with its configuration. For this browser, the safest uBlock tutorial is no installation.",guides:[guide("noRoute","Do not add uBlock Origin to Tor Browser","The Tor Project recommends keeping Tor Browser's tested default add-ons rather than installing new extensions.",["Keep Tor Browser's default extension set, including NoScript.","Use Tor Browser's built-in Security Level controls for the protections you need.","Do not install uBO, uBOL, or another extension unless you understand and accept the privacy and fingerprinting trade-offs."],[{label:"Tor Project's official extension guidance ↗",href:URLS.torAddons}],"Rank #7. This is a deliberate no-install recommendation to preserve Tor Browser's privacy model.")],extras:[]};
+    if (browser==="Firefox") return {browserLabel:"Firefox",prebuilt:"",guides:[firefoxStore,firefoxXpi],extras:[liteExtraFirefox]};
+    if (browser==="GeckoBundled") return {browserLabel:"Gecko browser with uBO preinstalled",prebuilt:"This browser is selected as one that ships with original uBO. Check its Add-ons page and version first. LibreWolf officially lists uBO as an included feature; other browsers should be selected here only when their vendor confirms bundling.",guides:[firefoxStore,firefoxXpi],extras:[liteExtraFirefox]};
+    if (browser==="GeckoOther") return {browserLabel:"Other compatible Gecko browser",prebuilt:"This setup uses a Firefox-compatible Gecko browser but was not marked as having uBO preinstalled. AMO or a signed XPI may work if the browser supports Firefox WebExtensions and signed add-ons.",guides:[firefoxStore,firefoxXpi],extras:[liteExtraFirefox]};
+    if (browser==="Brave") return {browserLabel:"Brave desktop",prebuilt:"",guides:[braveCatalog,chromiumCrx],extras:[chromiumZip,liteExtraChromium]};
+    if (browser==="Helium" || browser==="ChromiumBundled") return {browserLabel:browser==="Helium"?"Helium desktop":"Chromium browser with uBO preinstalled",prebuilt:browser==="Helium"?"Helium includes a Helium-specific uBO fork with its own filters, defaults, and CNAME uncloaking. The bundled fork is maintained separately and can be a few upstream releases behind; the exact gap changes as Helium updates. Check its exact installed version instead of assuming a fixed version difference.": "Your selected browser is confirmed to bundle uBO. Check the installed version and vendor's release notes; bundled builds may not update on the same schedule as upstream.",guides:[chromiumCrx,chromiumZip],extras:[liteExtraChromium]};
+    if (browser==="Opera") return {browserLabel:"Opera / Opera GX desktop",prebuilt:"",guides:[operaStore,chromiumCrx],extras:[chromiumZip,liteExtraChromium]};
+    if (browser==="ChromiumMV2") return {browserLabel:"Chromium browser confirmed to support MV2",prebuilt:"This route assumes the vendor confirms Manifest V2 support in the exact version installed. CRX and ZIP downloads cannot restore MV2 if it has been removed.",guides:[chromiumCrx,chromiumZip],extras:[liteExtraChromium]};
+    if (browser==="ChromeNoMV2" || browser==="EdgeNoMV2" || browser==="VivaldiNoMV2" || browser==="ChromiumNoMV2") return {browserLabel:browserLabel(browser),prebuilt:"Current mainstream builds in this category should use MV3. Original uBO's MV2 CRX/ZIP are not working alternatives for a browser that has removed MV2.",guides:[liteStore(browser==="EdgeNoMV2"?"edge":"chrome")],extras:[]};
+    if (browser==="Safari") {
+      if (os.family==="mac") return {browserLabel:"Safari on macOS",prebuilt:"",guides:[safariStore],extras:[]};
+      return {browserLabel:"Safari",prebuilt:"Safari extensions are supported on Apple platforms with Safari. The App Store package is not a Safari installation route for Windows, Linux, or BSD.",guides:[noRoute],extras:[]};
+    }
+    if (browser==="Opera" && phoneOrTablet) return {browserLabel:"Opera mobile",prebuilt:"",guides:[noRoute],extras:[]};
+    if (browser==="WebKitOther") return {browserLabel:"Other WebKit browser",prebuilt:"WebKit does not provide one shared extension store. The App Store uBOL package is built for Safari, not all WebKit browsers.",guides:[noRoute],extras:[safariStore]};
+    if (browser==="IOSOther" || browser==="Unsupported") return {browserLabel:browserLabel(browser),prebuilt:"",guides:[noRoute],extras:[]};
+    if (browser==="ChromiumUnknown") return {browserLabel:"Unidentified Chromium browser",prebuilt:"This page cannot prove whether the current browser build still supports MV2. Use Lite as the safe default. If the vendor explicitly confirms MV2 support in your installed version, select “Other Chromium browser confirmed to support MV2” above to reveal CRX and ZIP tutorials.",guides:[liteStore()],extras:[]};
+    return {browserLabel:browserLabel(browser),prebuilt:"",guides:[noRoute],extras:[]};
+  }
+
+  function browserLabel(browser) {
+    const labels = {
+      Firefox:"Firefox",GeckoBundled:"Gecko browser with bundled uBO",GeckoOther:"Other Gecko browser",
+      Brave:"Brave",Helium:"Helium",ChromiumBundled:"Chromium browser with bundled uBO",
+      Opera:"Opera / Opera GX",ChromiumMV2:"Chromium browser confirmed to support MV2",
+      ChromeNoMV2:"Chrome",EdgeNoMV2:"Microsoft Edge",VivaldiNoMV2:"Vivaldi",
+      ChromiumNoMV2:"Chromium without MV2",ChromiumUnknown:"Other Chromium browser",
+      AndroidQuetta:"Quetta for Android",AndroidEdge:"Microsoft Edge for Android",AndroidFirefox:"Firefox for Android",
+      AndroidWaterfox:"Waterfox for Android",AndroidVivaldi:"Vivaldi for Android",AndroidBrave:"Brave for Android",
+      AndroidChromiumBundled:"Android Chromium browser with bundled uBO",AndroidOpera:"Opera for Android",AndroidExtensions:"Android Chromium confirmed to support MV2",
+      AndroidStoreUnknown:"Android browser with extension store; MV2 unconfirmed",AndroidNoExtensions:"Android browser without verified extensions",
+      Safari:"Safari",IOSOther:"Other iPhone / iPad browser",WebKitOther:"Other WebKit browser",TorBrowser:"Tor Browser",Unsupported:"Unsupported browser"
+    };
+    return labels[browser] || "Unknown browser";
+  }
+
+  function mapDevice(value) {
+    const map = {
+      windows:{name:"Windows desktop / laptop",family:"windows",form:"desktop",icon:"▦"},
+      "windows-tablet":{name:"Windows tablet / 2-in-1",family:"windows",form:"tablet",icon:"▣"},
+      mac:{name:"macOS desktop / laptop",family:"mac",form:"desktop",icon:"▦"},
+      linux:{name:"Linux desktop / laptop",family:"linux",form:"desktop",icon:"▦"},
+      bsd:{name:"BSD desktop / laptop",family:"bsd",form:"desktop",icon:"▦"},
+      chromeos:{name:"ChromeOS Chromebook",family:"chromeos",form:"laptop",icon:"▦"},
+      "chromeos-tablet":{name:"ChromeOS tablet",family:"chromeos",form:"tablet",icon:"▣"},
+      "android-phone":{name:"Android phone",family:"android",form:"phone",icon:"▣"},
+      "android-tablet":{name:"Android tablet",family:"android",form:"tablet",icon:"▣"},
+      iphone:{name:"iPhone",family:"ios",form:"phone",icon:"▣"},
+      ipad:{name:"iPad",family:"ios",form:"tablet",icon:"▣"},
+      "tv-console":{name:"Smart TV / game console / e-reader",family:"unsupported",form:"tv",icon:"▤"},
+      "unknown-device":{name:"Unknown device",family:"unknown",form:"unknown",icon:"⌁"}
+    };
+    return map[value] || null;
+  }
+
+  let detectedBrowser = "ChromiumUnknown";
+  let detectedOS = detectOS(navigator.userAgent || "");
+  let selectedBrowser = detectedBrowser;
+  let selectedOS = detectedOS;
+  let releasePromise = null;
+  let releaseAssets = null;
+  let releaseTag = "";
+
+  function getLatestRelease() {
+    if (!releasePromise) {
+      releasePromise = fetch("https://api.github.com/repos/gorhill/uBlock/releases/latest", {
+        cache:"no-store",headers:{"Accept":"application/vnd.github+json"}
+      }).then(response => {
+        if (!response.ok) throw new Error("GitHub API returned " + response.status);
+        return response.json();
+      }).then(release => {
+        const assets = Array.isArray(release.assets) ? release.assets : [];
+        releaseAssets = {
+          chromiumCrx:assets.find(asset => /\.chromium\.crx$/i.test(asset.name)),
+          chromiumZip:assets.find(asset => /\.chromium\.zip$/i.test(asset.name)),
+          firefoxXpi:assets.find(asset => /\.firefox\.signed\.xpi$/i.test(asset.name))
+        };
+        releaseTag = release.tag_name || release.name || "latest stable";
+        return releaseAssets;
+      }).catch(error => {
+        releaseAssets = {};
+        throw error;
+      });
+    }
+    return releasePromise;
+  }
+
+  async function applyReleaseAssets() {
+    const links = Array.from(document.querySelectorAll("[data-release-asset]"));
+    if (!links.length) return;
+    const status = $("release-status");
+    try {
+      const assets = await getLatestRelease();
+      links.forEach(link => {
+        const item = assets[link.dataset.releaseAsset];
+        if (item && item.browser_download_url) {
+          link.href = item.browser_download_url;
+          link.removeAttribute("title");
+          link.dataset.releaseVersion = releaseTag;
+          link.setAttribute("download", item.name);
+        } else {
+          link.href = URLS.releases;
+          link.removeAttribute("download");
+          link.title = "This asset is not present in the latest stable release. Open the official release page to choose a package.";
+        }
+      });
+      if (status) status.textContent = "Latest stable uBlock Origin release: " + releaseTag + ". Direct package buttons point to the matching official GitHub assets.";
+    } catch (_) {
+      links.forEach(link => {
+        link.href = URLS.releases;
+        link.removeAttribute("download");
+        link.title = "GitHub could not be checked. Open the official releases page and choose the correct package manually.";
+      });
+      if (status) status.textContent = "GitHub could not be reached. Use the official releases page to choose the signed CRX, Chromium ZIP, or signed Firefox XPI.";
+    }
+  }
+
+  function renderExtraTutorials(items) {
+    const panel = $("extra-for-setup");
+    const content = $("extra-for-setup-content");
+    content.replaceChildren();
+    if (!items || !items.length) { panel.hidden = true; return; }
+    panel.hidden = false;
+    items.sort((a,b)=>a.rank-b.rank);
+    items.forEach((item,index)=>content.append(makeCard(index,item,false)));
+  }
+
+  function renderRecommendations(browser, os, manualBrowser, manualDevice) {
+    const setup = makeGuides(os,browser);
+    setup.guides.sort((a,b)=>a.rank-b.rank);
+    setup.extras.sort((a,b)=>a.rank-b.rank);
+    const grid = $("recommend-grid");
+    grid.classList.toggle("single", setup.guides.length === 1);
+    grid.replaceChildren(...setup.guides.map((item,index)=>makeCard(index,item,index===0)));
+    const prebuilt = $("prebuilt-note");
+    if (setup.prebuilt) {
+      prebuilt.hidden = false;
+      prebuilt.replaceChildren();
+      const strong = document.createElement("strong");
+      strong.textContent = /include|bundl|fork|preinstall/i.test(setup.prebuilt) ? "Included build / compatibility note" : "Setup note";
+      const p = document.createElement("p");
+      p.textContent = setup.prebuilt;
+      prebuilt.append(strong,p);
+    } else { prebuilt.hidden = true; prebuilt.replaceChildren(); }
+    renderExtraTutorials(setup.extras);
+    $("detected-setup").textContent = setup.browserLabel + " · " + os.name + (manualBrowser || manualDevice ? " · manually selected" : "");
+    $("device-icon").textContent = os.icon;
+    $("detection-state").textContent = (manualBrowser || manualDevice) ? "Manual setup" : "Detected locally";
+    const heliumHint = (browser==="ChromiumUnknown" || browser==="ChromeNoMV2") && os.family!=="android";
+    $("helium-quick-pick").hidden = !heliumHint;
+    $("helium-detect-note").hidden = !heliumHint;
+    $("detect-note").textContent = (browser==="ChromiumUnknown")
+      ? "Your browser reports a Chromium identity, but this does not prove MV2 support. Use the manual selector if you know the browser's exact capabilities."
+      : (os.family==="ios" ? "Safari extensions are app-specific on iPhone and iPad. Other browser apps cannot use Safari's installed extension." :
+        (os.family==="android" ? "Android extension support varies by browser. Desktop CRX and ZIP instructions do not apply to every mobile browser." :
+        "The operating system and browser are detected separately. The exact browser version and extension policy still matter."));
+    applyReleaseAssets();
+  }
+
+  function initializeDetection() {
+    const ua = navigator.userAgent || "";
+    detectedOS = detectOS(ua);
+    detectedBrowser = detectBrowser(ua);
+    if ((detectedBrowser==="ChromiumUnknown" || detectedBrowser==="ChromeNoMV2") && navigator.brave && typeof navigator.brave.isBrave==="function") {
+      navigator.brave.isBrave().then(isBrave => {
+        if (isBrave && $("browser-override").value==="auto") {
+          detectedBrowser="Brave";
+          renderRecommendations(detectedBrowser,selectedOS,false,false);
+        }
+      }).catch(()=>{});
+    }
+    selectedBrowser = detectedBrowser;
+    selectedOS = detectedOS;
+    $("browser-override").value = "auto";
+    $("device-override").value = "auto";
+    renderRecommendations(selectedBrowser,selectedOS,false,false);
+    $("browser-override").addEventListener("change",event=>{
+      const value=event.target.value;
+      selectedBrowser=value==="auto"?detectedBrowser:value;
+      renderRecommendations(selectedBrowser,selectedOS,value!=="auto",$("device-override").value!=="auto");
+    });
+    $("helium-quick-pick").addEventListener("click",()=>{
+      $("browser-override").value="Helium";
+      selectedBrowser="Helium";
+      renderRecommendations(selectedBrowser,selectedOS,true,$("device-override").value!=="auto");
+    });
+    $("device-override").addEventListener("change",event=>{
+      const value=event.target.value;
+      selectedOS=value==="auto"?detectedOS:mapDevice(value);
+      renderRecommendations(selectedBrowser,selectedOS,$("browser-override").value!=="auto",value!=="auto");
+    });
+  }
+
+  $("show-all-guides").addEventListener("click",()=>{
+    const all=document.querySelector("#all-tutorials > details");
+    all.open=true;
+    all.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  initializeDetection();
+  applyReleaseAssets();
+})();
+</script>
+
+</body>
+</html>
